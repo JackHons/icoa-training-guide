@@ -9,8 +9,10 @@
 
   const STORAGE_KEY = "icoa_macau_2027_progress_v1";
   const THEME_KEY = "icoa_macau_2027_theme";
+  const LANG_KEY = "icoa_macau_2027_lang";
 
   const state = {
+    lang: loadLang(),
     view: "roadmap",
     checked: loadChecked(),
     domainFilter: "all",
@@ -20,8 +22,37 @@
     platformSearch: "",
     timerSeconds: 25 * 60,
     timerPresetMinutes: 25,
-    timerInterval: null
+    timerInterval: null,
+    timerPhase: "idle" // idle | running | paused | finished
   };
+
+  /* ---------- Localization Helpers ---------- */
+  function loadLang() {
+    try {
+      const saved = localStorage.getItem(LANG_KEY);
+      return saved === "zh" ? "zh" : "en";
+    } catch {
+      return "en";
+    }
+  }
+
+  function saveLang() {
+    try {
+      localStorage.setItem(LANG_KEY, state.lang);
+    } catch {
+      // ignore
+    }
+  }
+
+  function ui() {
+    return DATA.ui[state.lang] || DATA.ui.en;
+  }
+
+  function t(val) {
+    if (val == null) return "";
+    if (typeof val === "string") return val;
+    return val[state.lang] !== undefined ? val[state.lang] : val.en || "";
+  }
 
   /* ---------- Persistence & Utilities ---------- */
   function loadChecked() {
@@ -52,6 +83,10 @@
       .replace(/'/g, "&#39;");
   }
 
+  function formatInlineCode(escapedStr) {
+    return escapedStr.replace(/`([^`]+)`/g, "<code>$1</code>");
+  }
+
   let toastTimer = null;
   function showToast(msg) {
     const el = document.getElementById("toast");
@@ -61,21 +96,22 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
       el.hidden = true;
-    }, 2400);
+    }, 2600);
   }
 
   function copyText(text, btnEl) {
+    const strings = ui();
     const onSuccess = () => {
       if (btnEl) {
         const orig = btnEl.textContent;
-        btnEl.textContent = "已複製 ✓";
+        btnEl.textContent = strings.copiedBtn;
         btnEl.classList.add("copied");
         setTimeout(() => {
           btnEl.textContent = orig;
           btnEl.classList.remove("copied");
         }, 1400);
       }
-      showToast("指令已複製到剪貼簿");
+      showToast(strings.toastCopied);
     };
 
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -96,7 +132,7 @@
       document.execCommand("copy");
       cb();
     } catch {
-      showToast("複製失敗，請手動選取指令");
+      showToast(ui().toastCopyFail);
     }
     document.body.removeChild(ta);
   }
@@ -108,6 +144,139 @@
     return `href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer"`;
   }
 
+  function setText(id, text) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = text;
+  }
+
+  /* ---------- Static UI Language Binding ---------- */
+  function applyStaticI18n() {
+    const s = ui();
+    document.documentElement.lang = state.lang === "zh" ? "zh-Hant" : "en";
+    document.title = s.pageTitle;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute("content", s.pageDesc);
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.lang === state.lang);
+    });
+
+    setText("ui-skip-link", s.skipLink);
+    setText("ui-brand-title", s.brandTitle);
+    setText("ui-brand-sub", s.brandSub);
+
+    setText("ui-tab-roadmap", s.tabs.roadmap);
+    setText("ui-tab-cli", s.tabs.cli);
+    setText("ui-tab-platforms", s.tabs.platforms);
+    setText("ui-tab-readiness", s.tabs.readiness);
+
+    const miniProg = document.getElementById("ui-mini-progress");
+    if (miniProg) miniProg.title = s.miniProgressTitle;
+    const themeBtn = document.getElementById("theme-toggle");
+    if (themeBtn) {
+      themeBtn.title = s.themeToggleTitle;
+      themeBtn.setAttribute("aria-label", s.themeToggleTitle);
+    }
+    const repoBtn = document.getElementById("ui-repo-btn");
+    if (repoBtn) {
+      repoBtn.title = s.repoTitle;
+      repoBtn.setAttribute("aria-label", s.repoTitle);
+    }
+
+    setText("ui-hero-eyebrow", s.heroEyebrow);
+    setText("ui-hero-h1-main", s.heroH1Part1);
+    setText("ui-hero-h1-accent", s.heroH1Accent);
+    setText("hero-desc", s.heroDesc);
+    setText("ui-cta-roadmap", s.ctaRoadmap);
+    setText("ui-cta-cli", s.ctaCli);
+    setText("ui-cta-official", s.ctaOfficial);
+    setText("ui-cta-mcs", s.ctaMcs);
+
+    setText("ui-dashboard-title", s.dashboardTitle);
+    setText("btn-export-progress", s.btnExport);
+    setText("ui-btn-import", s.btnImport);
+    setText("btn-reset-progress", s.btnReset);
+    setText("ui-meter-t1", s.meterT1);
+    setText("ui-meter-pre", s.meterPre);
+    setText("ui-meter-t2", s.meterT2);
+    setText("ui-meter-ready", s.meterReady);
+    setText("ui-stats-footnote", s.statsFootnote);
+
+    setText("ui-l1-tag", s.layer1Tag);
+    setText("ui-l1-title", s.layer1Title);
+    setText("ui-l1-lead", s.layer1Lead);
+    setText("ui-l1-cta", s.layer1Cta);
+
+    setText("ui-l2-tag", s.layer2Tag);
+    setText("ui-l2-title", s.layer2Title);
+    setText("ui-l2-lead", s.layer2Lead);
+
+    const roadmapSearch = document.getElementById("roadmap-search");
+    if (roadmapSearch) roadmapSearch.placeholder = s.searchRoadmapPlaceholder;
+    const clearSearch = document.getElementById("clear-roadmap-search");
+    if (clearSearch) clearSearch.setAttribute("aria-label", s.clearSearchLabel);
+
+    setText("ui-dom-all", s.domainFilterAll);
+    setText("ui-tier-all", s.tierFilterAll);
+    setText("ui-tier-t1", s.tierFilterT1);
+    setText("ui-tier-t2", s.tierFilterT2);
+    setText("ui-tier-todo", s.tierFilterTodo);
+    setText("ui-tier-done", s.tierFilterDone);
+    setText("ui-empty-roadmap", s.emptyRoadmap);
+    setText("btn-clear-all-filters", s.btnClearFilters);
+
+    setText("ui-cli-tag", s.cliTag);
+    setText("ui-cli-title", s.cliTitle);
+    setText("cli-md-link", s.cliMdBtn);
+    const cliMdLink = document.getElementById("cli-md-link");
+    if (cliMdLink) cliMdLink.href = DATA.meta.guideUrl[state.lang];
+    setText("ui-cli-badge1", s.cliBadge1);
+    setText("ui-cli-badge1-text", s.cliBadge1Text);
+    setText("ui-cli-badge2", s.cliBadge2);
+    setText("ui-cli-badge2-text", s.cliBadge2Text);
+
+    setText("ui-plat-tag", s.platTag);
+    setText("ui-plat-title", s.platTitle);
+    setText("ui-plat-lead", s.platLead);
+    const platSearch = document.getElementById("platform-search");
+    if (platSearch) platSearch.placeholder = s.searchPlatPlaceholder;
+    setText("ui-pdom-all", s.platDomainAll);
+    setText("ui-pdom-prereq", s.domainLabels.prereq);
+
+    setText("ui-l3-tag", s.layer3Tag);
+    setText("ui-l3-title", s.layer3Title);
+    setText("ui-l3-lead", s.layer3Lead);
+
+    setText("ui-l4-tag", s.layer4Tag);
+    setText("ui-l4-title", s.layer4Title);
+
+    setText("ui-timer-tag", s.timerTag);
+    setText("ui-timer-title", s.timerTitle);
+    setText("ui-timer-desc", s.timerDesc);
+    setText("ui-timer-p15", s.timerPreset15);
+    setText("ui-timer-p25", s.timerPreset25);
+    setText("ui-timer-p30", s.timerPreset30);
+    setText("timer-reset", s.timerReset);
+    syncTimerButtonLabel();
+
+    setText("ui-footer-title", s.footerTitle);
+    const footerNote = document.getElementById("ui-footer-note");
+    if (footerNote) {
+      footerNote.innerHTML = `${escapeHtml(s.footerDisclaimerBefore)}<a href="${escapeHtml(
+        DATA.meta.organizerUrl
+      )}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.footerMcs)}</a>${escapeHtml(
+        s.footerAnd
+      )}<a href="${escapeHtml(DATA.meta.officialUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(
+        s.footerOfficial
+      )}</a>${escapeHtml(s.footerDisclaimerAfter)}`;
+    }
+    setText("ui-footer-repo", s.footerLinkRepo);
+    setText("ui-footer-guide", s.footerLinkGuide);
+    const footerGuide = document.getElementById("ui-footer-guide");
+    if (footerGuide) footerGuide.href = DATA.meta.guideUrl[state.lang];
+    setText("ui-footer-data", s.footerLinkData);
+  }
+
   /* ---------- Theme ---------- */
   function initTheme() {
     let saved = null;
@@ -116,8 +285,7 @@
     } catch {
       saved = null;
     }
-    const theme = saved === "light" ? "light" : "dark";
-    applyTheme(theme);
+    applyTheme(saved === "light" ? "light" : "dark");
 
     const btn = document.getElementById("theme-toggle");
     if (btn) {
@@ -141,7 +309,7 @@
 
   /* ---------- View Navigation ---------- */
   function switchView(viewName, scrollSelector) {
-    const valid = ["roadmap", "wsl", "platforms", "readiness"];
+    const valid = ["roadmap", "cli", "platforms", "readiness"];
     const targetView = valid.includes(viewName) ? viewName : "roadmap";
     state.view = targetView;
 
@@ -165,8 +333,10 @@
   }
 
   function handleInternalAnchor(hash) {
-    if (hash === "#wsl-lab" || hash === "#wsl-ai-discipline") {
-      switchView("wsl", hash);
+    if (hash === "#icoa-cli-lab" || hash === "#icoa-ai-discipline" || hash === "#wsl-lab" || hash === "#wsl-ai-discipline") {
+      const normalized =
+        hash === "#wsl-lab" ? "#icoa-cli-lab" : hash === "#wsl-ai-discipline" ? "#icoa-ai-discipline" : hash;
+      switchView("cli", normalized);
     } else if (hash === "#platforms-section" || hash === "#platforms") {
       switchView("platforms", "#platforms-section");
     } else if (hash === "#readiness-section" || hash === "#readiness") {
@@ -180,18 +350,19 @@
   function renderPrerequisites() {
     const container = document.getElementById("prereq-grid");
     if (!container) return;
+    const s = ui();
 
     container.innerHTML = DATA.prerequisites
       .map((pre) => {
         const pointsHtml = pre.points
           .map((pt) => {
             const done = !!state.checked[pt.id];
-            const tagsHtml = pt.tags.map((t) => `<span class="kw-chip">${escapeHtml(t)}</span>`).join("");
+            const tagsHtml = pt.tags.map((tag) => `<span class="kw-chip">${escapeHtml(tag)}</span>`).join("");
             const linksHtml = pt.links
               .map((lk) => {
                 const suffix = lk.url.startsWith("#") ? "" : " ↗";
                 const cls = lk.kind === "doc" ? "link-chip kind-doc" : "link-chip";
-                return `<a class="${cls}" ${renderLinkAttrs(lk.url)}>${escapeHtml(lk.label)}${suffix}</a>`;
+                return `<a class="${cls}" ${renderLinkAttrs(lk.url)}>${escapeHtml(t(lk.label))}${suffix}</a>`;
               })
               .join("");
 
@@ -205,7 +376,7 @@
                   ${done ? "checked" : ""}
                 />
                 <div class="check-body">
-                  <label class="check-title" for="chk-${escapeHtml(pt.id)}">${escapeHtml(pt.text)}</label>
+                  <label class="check-title" for="chk-${escapeHtml(pt.id)}">${escapeHtml(t(pt.text))}</label>
                   <div class="tag-row">${tagsHtml}</div>
                   <div class="link-row">${linksHtml}</div>
                 </div>
@@ -218,13 +389,13 @@
           <article class="prereq-card">
             <div class="prereq-head">
               <span class="code-pill">${escapeHtml(pre.code)}</span>
-              <h3>${escapeHtml(pre.title)}</h3>
+              <h3>${escapeHtml(t(pre.title))}</h3>
             </div>
-            <p class="prereq-summary">${escapeHtml(pre.summary)}</p>
+            <p class="prereq-summary">${escapeHtml(t(pre.summary))}</p>
             <div class="prereq-list">${pointsHtml}</div>
             <div class="cmd-inline">
               <code>${escapeHtml(pre.quickCommand)}</code>
-              <button type="button" class="copy-btn" data-copy="${escapeHtml(pre.quickCommand)}">複製</button>
+              <button type="button" class="copy-btn" data-copy="${escapeHtml(pre.quickCommand)}">${escapeHtml(s.copyBtn)}</button>
             </div>
           </article>
         `;
@@ -238,10 +409,12 @@
     const hay = [
       domain.name,
       domain.zhName,
-      kp.title,
-      kp.detail,
+      kp.title.en,
+      kp.title.zh,
+      kp.detail.en,
+      kp.detail.zh,
       ...(kp.keywords || []),
-      ...(kp.links || []).map((l) => l.label)
+      ...(kp.links || []).flatMap((l) => [l.label.en, l.label.zh])
     ]
       .join(" ")
       .toLowerCase();
@@ -253,6 +426,7 @@
     const emptyEl = document.getElementById("roadmap-empty");
     if (!container) return;
 
+    const s = ui();
     const query = state.searchQuery.trim().toLowerCase();
     let visibleCount = 0;
 
@@ -283,7 +457,7 @@
           arr
             .map(
               (item) =>
-                `<a class="path-link" ${renderLinkAttrs(item.url)}>${escapeHtml(item.label)}${
+                `<a class="path-link" ${renderLinkAttrs(item.url)}>${escapeHtml(t(item.label))}${
                   item.url.startsWith("#") ? "" : " ↗"
                 }</a>`
             )
@@ -299,7 +473,7 @@
               const linksHtml = (kp.links || [])
                 .map(
                   (lk) =>
-                    `<a class="platform-jump" ${renderLinkAttrs(lk.url)}>${escapeHtml(lk.label)}${
+                    `<a class="platform-jump" ${renderLinkAttrs(lk.url)}>${escapeHtml(t(lk.label))}${
                       lk.url.startsWith("#") ? "" : " ↗"
                     }</a>`
                 )
@@ -315,8 +489,8 @@
                     ${done ? "checked" : ""}
                   />
                   <div class="kp-main">
-                    <label class="kp-title" for="chk-${escapeHtml(kp.id)}">${escapeHtml(kp.title)}</label>
-                    <p class="kp-detail">${escapeHtml(kp.detail)}</p>
+                    <label class="kp-title" for="chk-${escapeHtml(kp.id)}">${escapeHtml(t(kp.title))}</label>
+                    <p class="kp-detail">${escapeHtml(t(kp.detail))}</p>
                     <div class="tag-row">${kwHtml}</div>
                   </div>
                   <div class="kp-links">${linksHtml}</div>
@@ -330,8 +504,8 @@
             (c) => `
             <div class="cheat-item">
               <div class="cheat-head">
-                <span>${escapeHtml(c.label)}</span>
-                <button type="button" class="copy-btn" data-copy="${escapeHtml(c.cmd)}">複製</button>
+                <span>${escapeHtml(t(c.label))}</span>
+                <button type="button" class="copy-btn" data-copy="${escapeHtml(c.cmd)}">${escapeHtml(s.copyBtn)}</button>
               </div>
               <pre><code>${escapeHtml(c.cmd)}</code></pre>
             </div>
@@ -339,14 +513,16 @@
           )
           .join("");
 
+        const domainHeadingSub = state.lang === "zh" ? `<span class="domain-zh">${escapeHtml(domain.zhName)}</span>` : "";
+
         return `
           <article class="domain-card" id="domain-${escapeHtml(domain.id)}" data-accent="${escapeHtml(domain.accent)}">
             <div class="domain-header">
               <div class="domain-title-wrap">
                 <span class="domain-num">${escapeHtml(domain.number)}</span>
                 <div>
-                  <h3>${escapeHtml(domain.name)} <span class="domain-zh">${escapeHtml(domain.zhName)}</span></h3>
-                  <p class="domain-goal"><strong>核心目標：</strong>${escapeHtml(domain.goal)}</p>
+                  <h3>${escapeHtml(domain.name)} ${domainHeadingSub}</h3>
+                  <p class="domain-goal"><strong>${escapeHtml(s.goalPrefix)}</strong>${escapeHtml(t(domain.goal))}</p>
                 </div>
               </div>
               <div class="domain-progress-badges">
@@ -357,11 +533,11 @@
 
             <div class="path-strip">
               <div class="path-line">
-                <span class="path-label t1">Tier 1 推薦刷題線</span>
+                <span class="path-label t1">${escapeHtml(s.pathT1Label)}</span>
                 ${renderPathLinks(domain.tier1Path)}
               </div>
               <div class="path-line">
-                <span class="path-label t2">Tier 2 進階拔高線</span>
+                <span class="path-label t2">${escapeHtml(s.pathT2Label)}</span>
                 ${renderPathLinks(domain.tier2Path)}
               </div>
             </div>
@@ -372,7 +548,7 @@
                   ? `
                 <div class="tier-block">
                   <div class="tier-block-head">
-                    <span class="tier-pill tier1">★ Tier 1：廣度保底（必過）</span>
+                    <span class="tier-pill tier1">${escapeHtml(s.tier1Heading)}</span>
                   </div>
                   <div class="kp-list">${renderKpRows(t1Filtered)}</div>
                 </div>
@@ -385,7 +561,7 @@
                   ? `
                 <div class="tier-block">
                   <div class="tier-block-head">
-                    <span class="tier-pill tier2">⚡ Tier 2：拔高拉分（選攻）</span>
+                    <span class="tier-pill tier2">${escapeHtml(s.tier2Heading)}</span>
                   </div>
                   <div class="kp-list">${renderKpRows(t2Filtered)}</div>
                 </div>
@@ -394,7 +570,7 @@
               }
 
               <details class="cheatsheet-details">
-                <summary>展開 ${escapeHtml(domain.name)} 純 CLI / Python 速查指令（${domain.cheatsheet.length} 條）</summary>
+                <summary>${escapeHtml(s.cheatsheetSummary(domain.name, domain.cheatsheet.length))}</summary>
                 <div class="cheatsheet-grid">${cheatsHtml}</div>
               </details>
             </div>
@@ -407,14 +583,15 @@
     if (emptyEl) emptyEl.hidden = visibleCount > 0;
   }
 
-  /* ---------- Render View 2: WSL ICOA CLI Lab ---------- */
-  function renderWslGuide() {
-    const introEl = document.getElementById("wsl-intro");
-    const container = document.getElementById("wsl-stages-container");
-    if (introEl) introEl.textContent = DATA.wslGuide.intro;
+  /* ---------- Render View 2: ICOA CLI Practice Guide ---------- */
+  function renderCliGuide() {
+    const s = ui();
+    const introEl = document.getElementById("cli-intro");
+    const container = document.getElementById("cli-stages-container");
+    if (introEl) introEl.textContent = t(DATA.cliGuide.intro);
     if (!container) return;
 
-    container.innerHTML = DATA.wslGuide.stages
+    container.innerHTML = DATA.cliGuide.stages
       .map((stage) => {
         const done = !!state.checked[stage.id];
         const cmdsHtml = stage.commands
@@ -422,8 +599,8 @@
             (c) => `
             <div class="terminal-block">
               <div class="terminal-head">
-                <span>${escapeHtml(c.caption)}</span>
-                <button type="button" class="copy-btn" data-copy="${escapeHtml(c.code)}">複製指令</button>
+                <span>${escapeHtml(t(c.caption))}</span>
+                <button type="button" class="copy-btn" data-copy="${escapeHtml(c.code)}">${escapeHtml(s.copyCmdBtn)}</button>
               </div>
               <pre><code>${escapeHtml(c.code)}</code></pre>
             </div>
@@ -431,10 +608,8 @@
           )
           .join("");
 
-        const tipsHtml = stage.tips
-          .map((t) => `<li>${formatInlineCode(escapeHtml(t))}</li>`)
-          .join("");
-
+        const tipsArr = stage.tips[state.lang] || stage.tips.en || [];
+        const tipsHtml = tipsArr.map((tip) => `<li>${formatInlineCode(escapeHtml(tip))}</li>`).join("");
         const anchorAttr = stage.idAnchor ? `id="${escapeHtml(stage.idAnchor)}"` : "";
 
         return `
@@ -451,12 +626,12 @@
                 <span class="wsl-step-tag">${escapeHtml(stage.step)}</span>
                 <div>
                   <label for="chk-${escapeHtml(stage.id)}" style="cursor:pointer;">
-                    <h3>${escapeHtml(stage.title)}</h3>
+                    <h3>${escapeHtml(t(stage.title))}</h3>
                   </label>
-                  <p class="wsl-objective">${escapeHtml(stage.objective)}</p>
+                  <p class="wsl-objective">${escapeHtml(t(stage.objective))}</p>
                 </div>
               </div>
-              <span class="wsl-duration">預計 ${escapeHtml(stage.duration)}</span>
+              <span class="wsl-duration">${escapeHtml(s.estPrefix)}${escapeHtml(t(stage.duration))}</span>
             </div>
 
             <div class="wsl-cmd-list">${cmdsHtml}</div>
@@ -467,47 +642,43 @@
       .join("");
   }
 
-  function formatInlineCode(escapedStr) {
-    return escapedStr.replace(/`([^`]+)`/g, "<code>$1</code>");
-  }
-
   /* ---------- Render View 3: Platform Directory ---------- */
-  const DOMAIN_LABELS = {
-    prereq: "官方 / CLI",
-    crypto: "Cryptography",
-    forensics: "Forensics",
-    reverse: "Reverse",
-    ctf4ai: "CTF4AI",
-    ctf4eai: "CTF4EAI"
-  };
-
   function renderPlatforms() {
     const grid = document.getElementById("platforms-grid");
     if (!grid) return;
 
+    const s = ui();
     const q = state.platformSearch.trim().toLowerCase();
     const filtered = DATA.platforms.filter((p) => {
       if (state.platformDomain !== "all" && !p.domains.includes(state.platformDomain)) return false;
       if (!q) return true;
-      const hay = [p.name, p.summary, p.recommended, p.tier, ...p.links.map((l) => l.label)].join(" ").toLowerCase();
+      const hay = [
+        p.name,
+        p.summary.en,
+        p.summary.zh,
+        p.recommended.en,
+        p.recommended.zh,
+        p.tier.en,
+        p.tier.zh,
+        ...p.links.flatMap((l) => [l.label.en, l.label.zh])
+      ]
+        .join(" ")
+        .toLowerCase();
       return hay.includes(q);
     });
 
     if (filtered.length === 0) {
-      grid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">搵唔到符合條件嘅練習平台。</div>`;
+      grid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">${escapeHtml(s.emptyPlatforms)}</div>`;
       return;
     }
 
     grid.innerHTML = filtered
       .map((p) => {
         const domainTags = p.domains
-          .map((d) => `<span class="kw-chip">${escapeHtml(DOMAIN_LABELS[d] || d)}</span>`)
+          .map((d) => `<span class="kw-chip">${escapeHtml(s.domainLabels[d] || d)}</span>`)
           .join("");
         const linksHtml = p.links
-          .map(
-            (lk) =>
-              `<a class="link-chip" ${renderLinkAttrs(lk.url)}>${escapeHtml(lk.label)} ↗</a>`
-          )
+          .map((lk) => `<a class="link-chip" ${renderLinkAttrs(lk.url)}>${escapeHtml(t(lk.label))} ↗</a>`)
           .join("");
 
         return `
@@ -515,13 +686,13 @@
             <div class="platform-head">
               <h3>${escapeHtml(p.name)}</h3>
               <div class="platform-badges">
-                <span class="meta-badge free">${escapeHtml(p.cost)}</span>
-                <span class="meta-badge">${escapeHtml(p.tier)}</span>
+                <span class="meta-badge free">${escapeHtml(t(p.cost))}</span>
+                <span class="meta-badge">${escapeHtml(t(p.tier))}</span>
               </div>
             </div>
             <div class="tag-row" style="margin-top:0">${domainTags}</div>
-            <p class="platform-summary">${escapeHtml(p.summary)}</p>
-            <p class="platform-rec"><strong>推薦刷法：</strong>${formatInlineCode(escapeHtml(p.recommended))}</p>
+            <p class="platform-summary">${escapeHtml(t(p.summary))}</p>
+            <p class="platform-rec"><strong>${escapeHtml(s.platRecPrefix)}</strong>${formatInlineCode(escapeHtml(t(p.recommended)))}</p>
             <div class="platform-links-wrap">${linksHtml}</div>
           </article>
         `;
@@ -531,6 +702,7 @@
 
   /* ---------- Render View 4: Readiness & Strategy ---------- */
   function renderReadinessAndStrategy() {
+    const s = ui();
     const grid = document.getElementById("readiness-grid");
     if (grid) {
       grid.innerHTML = DATA.readinessChecks
@@ -549,15 +721,15 @@
               <div class="check-body">
                 <div class="ready-top">
                   <span class="code-pill">${escapeHtml(item.code)}</span>
-                  <span class="kw-chip">${escapeHtml(item.domainLabel)}</span>
+                  <span class="kw-chip">${escapeHtml(t(item.domainLabel))}</span>
                 </div>
                 <label for="chk-${escapeHtml(item.id)}" style="cursor:pointer;">
-                  <h3>${escapeHtml(item.title)}</h3>
+                  <h3>${escapeHtml(t(item.title))}</h3>
                 </label>
-                <p>${escapeHtml(item.criteria)}</p>
+                <p>${escapeHtml(t(item.criteria))}</p>
                 <div class="ready-foot">
                   <span class="verify-pill">${escapeHtml(item.verifyCmd)}</span>
-                  <a class="link-chip" ${renderLinkAttrs(item.actionLink.url)}>${escapeHtml(item.actionLink.label)}${suffix}</a>
+                  <a class="link-chip" ${renderLinkAttrs(item.actionLink.url)}>${escapeHtml(t(item.actionLink.label))}${suffix}</a>
                 </div>
               </div>
             </article>
@@ -575,10 +747,10 @@
           (ph) => `
           <div class="phase-item">
             <div class="phase-item-head">
-              <span class="phase-tag">${escapeHtml(ph.phase)}</span>
-              <strong>${escapeHtml(ph.name)}</strong>
+              <span class="phase-tag">${escapeHtml(t(ph.phase))}</span>
+              <strong>${escapeHtml(t(ph.name))}</strong>
             </div>
-            <p>${formatInlineCode(escapeHtml(ph.detail))}</p>
+            <p>${formatInlineCode(escapeHtml(t(ph.detail)))}</p>
           </div>
         `
         )
@@ -587,24 +759,24 @@
       stratGrid.innerHTML = `
         <article class="strategy-card">
           <div>
-            <span class="layer-tag">${escapeHtml(wp.badge)}</span>
-            <h3>${escapeHtml(wp.title)}</h3>
+            <span class="layer-tag">${escapeHtml(t(wp.badge))}</span>
+            <h3>${escapeHtml(t(wp.title))}</h3>
           </div>
-          <p>${escapeHtml(wp.body)}</p>
-          <p>${formatInlineCode(escapeHtml(wp.fallbackTip))}</p>
+          <p>${escapeHtml(t(wp.body))}</p>
+          <p>${formatInlineCode(escapeHtml(t(wp.fallbackTip)))}</p>
           <div class="cmd-inline">
             <code>${escapeHtml(wp.fallbackCmd)}</code>
-            <button type="button" class="copy-btn" data-copy="${escapeHtml(wp.fallbackCmd)}">複製</button>
+            <button type="button" class="copy-btn" data-copy="${escapeHtml(wp.fallbackCmd)}">${escapeHtml(s.copyBtn)}</button>
           </div>
           <div class="link-row">
-            <a class="link-chip" ${renderLinkAttrs(wp.watchLink.url)}>${escapeHtml(wp.watchLink.label)} ↗</a>
+            <a class="link-chip" ${renderLinkAttrs(wp.watchLink.url)}>${escapeHtml(t(wp.watchLink.label))} ↗</a>
           </div>
         </article>
 
         <article class="strategy-card">
           <div>
-            <span class="layer-tag">${escapeHtml(ex.badge)}</span>
-            <h3>${escapeHtml(ex.title)}</h3>
+            <span class="layer-tag">${escapeHtml(t(ex.badge))}</span>
+            <h3>${escapeHtml(t(ex.title))}</h3>
           </div>
           <div class="phase-list">${phasesHtml}</div>
         </article>
@@ -614,6 +786,7 @@
 
   /* ---------- Progress Meters ---------- */
   function updateStats() {
+    const s = ui();
     const preIds = DATA.prerequisites.flatMap((p) => p.points.map((x) => x.id));
     const t1Ids = DATA.domains.flatMap((d) => d.tier1.map((x) => x.id));
     const t2Ids = DATA.domains.flatMap((d) => d.tier2.map((x) => x.id));
@@ -649,13 +822,12 @@
     if (readyCap) {
       readyCap.textContent =
         readyDone === readyIds.length
-          ? "6/6 達標！具備澳門選拔出線底氣"
+          ? s.readyStatusDone
           : readyDone >= 4
-            ? "接近過關，補齊剩餘弱項即可"
-            : "先逐項打通 Tier 1 廣度保底線";
+            ? s.readyStatusNear
+            : s.readyStatusWork;
     }
 
-    // Update per-domain Tier 1 / Tier 2 counters in place without resetting open drawers or focus
     DATA.domains.forEach((dom) => {
       const t1El = document.querySelector(`[data-dom-t1="${dom.id}"]`);
       const t2El = document.querySelector(`[data-dom-t2="${dom.id}"]`);
@@ -669,6 +841,16 @@
     const m = Math.floor(sec / 60);
     const s = sec % 60;
     return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  }
+
+  function syncTimerButtonLabel() {
+    const startBtn = document.getElementById("timer-start-pause");
+    if (!startBtn) return;
+    const s = ui();
+    if (state.timerPhase === "running") startBtn.textContent = s.timerPause;
+    else if (state.timerPhase === "paused") startBtn.textContent = s.timerResume;
+    else if (state.timerPhase === "finished") startBtn.textContent = s.timerRestart;
+    else startBtn.textContent = s.timerStart;
   }
 
   function updateTimerDisplay() {
@@ -687,10 +869,11 @@
       btn.addEventListener("click", () => {
         clearInterval(state.timerInterval);
         state.timerInterval = null;
+        state.timerPhase = "idle";
         state.timerPresetMinutes = Number(btn.dataset.minutes) || 25;
         state.timerSeconds = state.timerPresetMinutes * 60;
         presets.forEach((b) => b.classList.toggle("is-active", b === btn));
-        if (startBtn) startBtn.textContent = "開始倒數";
+        syncTimerButtonLabel();
         updateTimerDisplay();
       });
     });
@@ -700,13 +883,15 @@
         if (state.timerInterval) {
           clearInterval(state.timerInterval);
           state.timerInterval = null;
-          startBtn.textContent = "繼續倒數";
+          state.timerPhase = "paused";
+          syncTimerButtonLabel();
           return;
         }
         if (state.timerSeconds === 0) {
           state.timerSeconds = state.timerPresetMinutes * 60;
         }
-        startBtn.textContent = "暫停";
+        state.timerPhase = "running";
+        syncTimerButtonLabel();
         state.timerInterval = setInterval(() => {
           if (state.timerSeconds > 0) {
             state.timerSeconds--;
@@ -715,8 +900,9 @@
           if (state.timerSeconds === 0) {
             clearInterval(state.timerInterval);
             state.timerInterval = null;
-            startBtn.textContent = "重新開始";
-            showToast("⏰ 時間到！如無實質新進展，即刻 icoa note 並切換下一題！");
+            state.timerPhase = "finished";
+            syncTimerButtonLabel();
+            showToast(ui().timerFinishedToast);
           }
         }, 1000);
       });
@@ -726,8 +912,9 @@
       resetBtn.addEventListener("click", () => {
         clearInterval(state.timerInterval);
         state.timerInterval = null;
+        state.timerPhase = "idle";
         state.timerSeconds = state.timerPresetMinutes * 60;
-        if (startBtn) startBtn.textContent = "開始倒數";
+        syncTimerButtonLabel();
         updateTimerDisplay();
       });
     }
@@ -755,7 +942,7 @@
         a.download = "icoa-macau-progress.json";
         a.click();
         URL.revokeObjectURL(url);
-        showToast("已匯出備賽進度 JSON");
+        showToast(ui().toastExported);
       });
     }
 
@@ -772,9 +959,9 @@
             state.checked = next;
             saveChecked();
             renderAll();
-            showToast("已成功匯入備賽進度");
+            showToast(ui().toastImported);
           } catch {
-            showToast("匯入失敗：JSON 格式不正確");
+            showToast(ui().toastImportFail);
           }
           importInput.value = "";
         };
@@ -784,17 +971,28 @@
 
     if (resetBtn) {
       resetBtn.addEventListener("click", () => {
-        if (!window.confirm("確定要清空本機所有備賽勾選紀錄？")) return;
+        if (!window.confirm(ui().confirmReset)) return;
         state.checked = {};
         saveChecked();
         renderAll();
-        showToast("已重設所有進度");
+        showToast(ui().toastReset);
       });
     }
   }
 
   /* ---------- Event Delegation & Filters ---------- */
   function bindEvents() {
+    // Language switch
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nextLang = btn.dataset.lang === "zh" ? "zh" : "en";
+        if (nextLang === state.lang) return;
+        state.lang = nextLang;
+        saveLang();
+        renderAll();
+      });
+    });
+
     // Top nav tabs
     document.querySelectorAll(".nav-tab").forEach((tab) => {
       tab.addEventListener("click", () => switchView(tab.dataset.view));
@@ -843,7 +1041,6 @@
       saveChecked();
       updateStats();
 
-      // Update row visual state immediately; only re-filter DOM if viewing todo/done filter
       const row = cb.closest("[data-check-row]");
       if (row) row.classList.toggle("is-done", cb.checked);
       if (state.view === "roadmap" && (state.tierFilter === "todo" || state.tierFilter === "done")) {
@@ -929,11 +1126,10 @@
   }
 
   function renderAll() {
-    const descEl = document.getElementById("hero-desc");
-    if (descEl) descEl.textContent = DATA.meta.contextNote;
+    applyStaticI18n();
     renderPrerequisites();
     renderDomains();
-    renderWslGuide();
+    renderCliGuide();
     renderPlatforms();
     renderReadinessAndStrategy();
     updateStats();
