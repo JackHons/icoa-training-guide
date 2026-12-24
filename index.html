@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ICOA 2027 澳門選拔備賽導航｜知識點 × 練習平台 × WSL CLI 教學</title>
+  <meta
+    name="description"
+    content="澳門電腦學會（MCS）ICOA 2027 澳門區選拔賽備賽網站：以知識點與練習平台連結導向，涵蓋前置 CLI/Python/AI 門檻、五大核心知識廣度地圖、WSL Ubuntu ICOA CLI 完整實戰教學與廣度過關自測清單。"
+  />
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#roadmap" data-nav-view="roadmap">
+        <img src="assets/icon.svg" alt="ICOA Macau Logo" width="34" height="34" class="brand-icon" />
+        <div class="brand-text">
+          <span class="brand-title">ICOA 2027 澳門選拔備賽導航</span>
+          <span class="brand-sub">知識點 × 練習平台直達 × WSL CLI</span>
+        </div>
+      </a>
+
+      <nav class="nav-tabs" aria-label="主要導覽">
+        <button type="button" class="nav-tab is-active" data-view="roadmap">
+          <span class="tab-num">01</span>知識點地圖
+        </button>
+        <button type="button" class="nav-tab" data-view="wsl">
+          <span class="tab-num">02</span>WSL ICOA CLI 教學
+        </button>
+        <button type="button" class="nav-tab" data-view="platforms">
+          <span class="tab-num">03</span>練習平台導航庫
+        </button>
+        <button type="button" class="nav-tab" data-view="readiness">
+          <span class="tab-num">04</span>自測與考場策略
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="mini-progress" title="Tier 1 廣度保底完成度">
+          <span class="mini-progress-label">Tier 1</span>
+          <span class="mini-progress-value" id="nav-t1-pct">0%</span>
+        </div>
+        <button type="button" class="icon-btn" id="theme-toggle" title="切換深色／淺色主題" aria-label="切換深色／淺色主題">
+          <span id="theme-icon" aria-hidden="true">☀</span>
+        </button>
+        <a
+          class="icon-btn"
+          href="https://github.com/JackHons/icoa-training-guide"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="開啟 GitHub 倉庫"
+          aria-label="開啟 GitHub 倉庫"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.11-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Dashboard -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">
+            <span class="pulse-dot"></span>
+            <span>澳門電腦學會（MCS）選拔備賽指南 · ICOA CLI Native</span>
+          </div>
+          <h1>先拓寬知識廣度、消滅零分盲區，<span class="accent-gradient">再按需拔高深度</span></h1>
+          <p class="hero-desc" id="hero-desc"></p>
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-primary" data-jump-view="roadmap" data-jump-target="#domains-section">
+              開始刷五大核心知識點 →
+            </button>
+            <button type="button" class="btn btn-teal" data-jump-view="wsl" data-jump-target="#wsl-lab">
+              WSL Ubuntu ICOA CLI 練習教學
+            </button>
+            <a class="btn btn-ghost" href="https://icoa-official.org/" target="_blank" rel="noopener noreferrer">
+              ICOA 官方平台 ↗
+            </a>
+            <a class="btn btn-ghost" href="https://www.mcs.mo/" target="_blank" rel="noopener noreferrer">
+              澳門電腦學會 ↗
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-stats-card" aria-label="備賽進度總覽">
+          <div class="stats-card-head">
+            <h2>個人備賽進度儀表板</h2>
+            <div class="stats-tools">
+              <button type="button" class="text-btn" id="btn-export-progress" title="匯出備賽進度 JSON">匯出</button>
+              <label class="text-btn" for="input-import-progress" title="匯入備賽進度 JSON">匯入</label>
+              <input type="file" id="input-import-progress" accept="application/json" hidden />
+              <button type="button" class="text-btn danger" id="btn-reset-progress" title="重設所有勾選紀錄">重設</button>
+            </div>
+          </div>
+
+          <div class="stat-meters">
+            <div class="meter-row">
+              <div class="meter-meta">
+                <span class="meter-label"><strong>Tier 1 廣度保底（必過）</strong></span>
+                <span class="meter-count" id="stat-t1-text">0 / 0</span>
+              </div>
+              <div class="meter-track"><div class="meter-fill fill-teal" id="stat-t1-bar" style="width: 0%"></div></div>
+            </div>
+
+            <div class="meter-row">
+              <div class="meter-meta">
+                <span class="meter-label">前置硬門檻（CLI / Py / AI）</span>
+                <span class="meter-count" id="stat-pre-text">0 / 0</span>
+              </div>
+              <div class="meter-track"><div class="meter-fill fill-cyan" id="stat-pre-bar" style="width: 0%"></div></div>
+            </div>
+
+            <div class="meter-row">
+              <div class="meter-meta">
+                <span class="meter-label">Tier 2 拔高拉分（選攻）</span>
+                <span class="meter-count" id="stat-t2-text">0 / 0</span>
+              </div>
+              <div class="meter-track"><div class="meter-fill fill-amber" id="stat-t2-bar" style="width: 0%"></div></div>
+            </div>
+
+            <div class="meter-row">
+              <div class="meter-meta">
+                <span class="meter-label">廣度過關 6 項自測</span>
+                <span class="meter-count" id="stat-ready-text">0 / 6</span>
+              </div>
+              <div class="meter-track"><div class="meter-fill fill-emerald" id="stat-ready-bar" style="width: 0%"></div></div>
+            </div>
+          </div>
+
+          <p class="stats-footnote">
+            進度自動儲存於本機瀏覽器（<code>localStorage</code>），支援 JSON 備份與跨裝置匯入。
+          </p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main id="main-content" class="container main-content">
+    <!-- ==================== VIEW 1: 知識點地圖 ==================== -->
+    <section id="view-roadmap" class="view-panel is-active" aria-label="知識點地圖">
+      <!-- Layer 1: Prerequisites -->
+      <section class="section-block" id="prerequisites-section">
+        <div class="section-head">
+          <div>
+            <span class="layer-tag">LAYER 01 · 前置硬門檻</span>
+            <h2>所有領域嘅共通底層（未通先咪刷各科）</h2>
+            <p class="section-lead">先打通終端機操作、Python 自動化同 AI Token 紀律，確保識做題唔會喺考場卡死。</p>
+          </div>
+          <button type="button" class="btn btn-outline-teal" data-jump-view="wsl" data-jump-target="#wsl-lab">
+            進入 WSL ICOA CLI 六步教學 →
+          </button>
+        </div>
+
+        <div class="prereq-grid" id="prereq-grid"></div>
+      </section>
+
+      <!-- Layer 2: Five Core Domains -->
+      <section class="section-block" id="domains-section">
+        <div class="section-head">
+          <div>
+            <span class="layer-tag">LAYER 02 · 五大核心知識廣度地圖</span>
+            <h2>選拔保底必刷（Tier 1）→ 按需拔高拉分（Tier 2）</h2>
+            <p class="section-lead">先將五科 <strong>Tier 1（廣度保底線）</strong> 全部打通，確保任何一科都唔交白卷；每個知識點右側已直連對應練習平台關卡。</p>
+          </div>
+        </div>
+
+        <!-- Sticky Search & Filter Toolbar -->
+        <div class="filter-bar" role="region" aria-label="知識點篩選與搜尋">
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input
+              type="search"
+              id="roadmap-search"
+              placeholder="搜尋知識點、攻擊手法、CLI 工具或平台（例：RSA、tshark、Z3、Gandalf、Seed）"
+              autocomplete="off"
+            />
+            <button type="button" class="clear-search" id="clear-roadmap-search" hidden aria-label="清除搜尋">✕</button>
+          </div>
+
+          <div class="filter-groups">
+            <div class="pill-group" id="domain-filter-pills" role="group" aria-label="領域篩選">
+              <button type="button" class="pill is-active" data-domain="all">全部五大領域</button>
+              <button type="button" class="pill" data-domain="crypto">01 Crypto</button>
+              <button type="button" class="pill" data-domain="forensics">02 Forensics</button>
+              <button type="button" class="pill" data-domain="reverse">03 Reverse</button>
+              <button type="button" class="pill" data-domain="ctf4ai">04 CTF4AI</button>
+              <button type="button" class="pill" data-domain="ctf4eai">05 CTF4EAI</button>
+            </div>
+
+            <div class="pill-group" id="tier-filter-pills" role="group" aria-label="層級與狀態篩選">
+              <button type="button" class="pill is-active" data-tier="all">全部層級</button>
+              <button type="button" class="pill pill-tier1" data-tier="tier1">只睇 Tier 1 保底</button>
+              <button type="button" class="pill pill-tier2" data-tier="tier2">只睇 Tier 2 拔高</button>
+              <button type="button" class="pill" data-tier="todo">未完成</button>
+              <button type="button" class="pill" data-tier="done">已完成</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="domains-container" class="domains-stack"></div>
+        <div id="roadmap-empty" class="empty-state" hidden>
+          <p>搵唔到符合條件嘅知識點，試下清空關鍵字或切換篩選條件。</p>
+          <button type="button" class="btn btn-ghost" id="btn-clear-all-filters">重設篩選條件</button>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== VIEW 2: WSL Ubuntu ICOA CLI 練習教學 ==================== -->
+    <section id="view-wsl" class="view-panel" aria-label="WSL Ubuntu ICOA CLI 實戰練習教學">
+      <section class="section-block" id="wsl-lab">
+        <div class="section-head">
+          <div>
+            <span class="layer-tag">HANDS-ON LAB · WSL UBUNTU × ICOA CLI</span>
+            <h2>WSL Ubuntu ICOA CLI 完整實戰練習教學</h2>
+            <p class="section-lead" id="wsl-intro"></p>
+          </div>
+          <div class="head-actions">
+            <a
+              class="btn btn-outline-teal"
+              id="wsl-md-link"
+              href="https://github.com/JackHons/icoa-training-guide/blob/master/docs/wsl-icoa-cli-guide.md"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              閱讀獨立 Markdown 講義 ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="wsl-banner">
+          <div class="wsl-banner-item">
+            <span class="wsl-badge">已驗證環境</span>
+            <span>實測對應 <code>ICOA CLI v2.19.720</code>（WSL Ubuntu · Python 3.12 · Node 22）</span>
+          </div>
+          <div class="wsl-banner-item">
+            <span class="wsl-badge badge-amber">零帳號開練</span>
+            <span><code>exam demo</code> · <code>ctf4ai</code> · <code>demo2</code> · <code>demo3</code> · <code>ref &lt;topic&gt;</code> 全部免費即時可用</span>
+          </div>
+        </div>
+
+        <div id="wsl-stages-container" class="wsl-stages"></div>
+      </section>
+    </section>
+
+    <!-- ==================== VIEW 3: 練習平台導航庫 ==================== -->
+    <section id="view-platforms" class="view-panel" aria-label="練習平台導航庫">
+      <section class="section-block" id="platforms-section">
+        <div class="section-head">
+          <div>
+            <span class="layer-tag">PRACTICE DIRECTORY · 練習平台直達庫</span>
+            <h2>按領域與層級一鍵直達實戰靶場</h2>
+            <p class="section-lead">收錄所有必刷練習平台、具體分類深連結與核心工具官方文件，揀好今晚要補嘅短板即刻開刷。</p>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input
+              type="search"
+              id="platform-search"
+              placeholder="搜尋平台名或關鍵字（例：CryptoHack、Crucible、Gandalf、tshark、MuJoCo）"
+              autocomplete="off"
+            />
+          </div>
+          <div class="pill-group" id="platform-domain-pills" role="group" aria-label="平台領域篩選">
+            <button type="button" class="pill is-active" data-pdomain="all">全部平台</button>
+            <button type="button" class="pill" data-pdomain="prereq">官方 / CLI 基礎</button>
+            <button type="button" class="pill" data-pdomain="crypto">Cryptography</button>
+            <button type="button" class="pill" data-pdomain="forensics">Forensics</button>
+            <button type="button" class="pill" data-pdomain="reverse">Reverse</button>
+            <button type="button" class="pill" data-pdomain="ctf4ai">CTF4AI</button>
+            <button type="button" class="pill" data-pdomain="ctf4eai">CTF4EAI</button>
+          </div>
+        </div>
+
+        <div id="platforms-grid" class="platforms-grid"></div>
+      </section>
+    </section>
+
+    <!-- ==================== VIEW 4: 自測標準與考場策略 ==================== -->
+    <section id="view-readiness" class="view-panel" aria-label="自測標準與考場策略">
+      <!-- Layer 3: 6-item Readiness -->
+      <section class="section-block" id="readiness-section">
+        <div class="section-head">
+          <div>
+            <span class="layer-tag">LAYER 03 · 廣度過關自測標準</span>
+            <h2>澳門選拔「廣度過關」6 項硬核核對表</h2>
+            <p class="section-lead">唔使睇練咗幾多日，只要以下 6 條全部真實做到，就具備衝擊澳門代表隊出線嘅底氣。</p>
+          </div>
+          <div class="readiness-badge" id="readiness-status-badge">
+            <span class="readiness-score" id="readiness-score-big">0 / 6</span>
+            <span class="readiness-caption" id="readiness-caption">持續解鎖中</span>
+          </div>
+        </div>
+
+        <div id="readiness-grid" class="readiness-grid"></div>
+      </section>
+
+      <!-- Layer 4: Strategy Notes & Exam Triage Timer -->
+      <section class="section-block" id="strategy-section">
+        <div class="section-head">
+          <div>
+            <span class="layer-tag">LAYER 04 · 選拔前策略備註與考場鐵律</span>
+            <h2>賽制取捨與廣度變現作答節奏</h2>
+          </div>
+        </div>
+
+        <div class="strategy-grid" id="strategy-grid"></div>
+
+        <!-- Interactive Exam Triage / Stop-Loss Timer -->
+        <div class="triage-timer-card" aria-label="模擬考場止損計時器">
+          <div class="triage-timer-copy">
+            <span class="layer-tag">PRACTICE TOOL · 考場紀律計時器</span>
+            <h3>模擬掃題與 25–30 分鐘止損倒數</h3>
+            <p>平日刷題或跑 <code>icoa exam demo</code> 時開啟止損鐘，養成到點無突破即切題嘅肌肉記憶。</p>
+          </div>
+          <div class="triage-timer-controls">
+            <div class="timer-display" id="timer-display">25:00</div>
+            <div class="timer-presets">
+              <button type="button" class="pill timer-preset" data-minutes="15">15m 掃題</button>
+              <button type="button" class="pill timer-preset is-active" data-minutes="25">25m 單題止損</button>
+              <button type="button" class="pill timer-preset" data-minutes="30">30m 上限切題</button>
+            </div>
+            <div class="timer-actions">
+              <button type="button" class="btn btn-primary" id="timer-start-pause">開始倒數</button>
+              <button type="button" class="btn btn-ghost" id="timer-reset">重設</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>ICOA 2027 澳門選拔備賽導航</strong>
+        <p class="footer-note">
+          開源備賽知識地圖與練習導航（非官方整理，實際澳門區選拔章程請以
+          <a href="https://www.mcs.mo/" target="_blank" rel="noopener noreferrer">澳門電腦學會 MCS</a>
+          與 <a href="https://icoa-official.org/" target="_blank" rel="noopener noreferrer">ICOA 官方平台</a> 公佈為準）。
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/JackHons/icoa-training-guide" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+        <a href="https://github.com/JackHons/icoa-training-guide/blob/master/docs/wsl-icoa-cli-guide.md" target="_blank" rel="noopener noreferrer">WSL CLI 講義</a>
+        <a href="https://github.com/JackHons/icoa-training-guide/blob/master/data/roadmap.js" target="_blank" rel="noopener noreferrer">編輯資料源</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script defer src="data/roadmap.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
