@@ -35,14 +35,17 @@
         <button type="button" class="nav-tab is-active" data-view="roadmap">
           <span class="tab-num">01</span><span id="ui-tab-roadmap">Knowledge Map</span>
         </button>
+        <button type="button" class="nav-tab" data-view="mindmap">
+          <span class="tab-num">02</span><span id="ui-tab-mindmap">Mind Map</span>
+        </button>
         <button type="button" class="nav-tab" data-view="cli">
-          <span class="tab-num">02</span><span id="ui-tab-cli">ICOA CLI Guide</span>
+          <span class="tab-num">03</span><span id="ui-tab-cli">ICOA CLI Guide</span>
         </button>
         <button type="button" class="nav-tab" data-view="platforms">
-          <span class="tab-num">03</span><span id="ui-tab-platforms">Practice Platforms</span>
+          <span class="tab-num">04</span><span id="ui-tab-platforms">Practice Platforms</span>
         </button>
         <button type="button" class="nav-tab" data-view="readiness">
-          <span class="tab-num">04</span><span id="ui-tab-readiness">Self-Check &amp; Strategy</span>
+          <span class="tab-num">05</span><span id="ui-tab-readiness">Self-Check &amp; Strategy</span>
         </button>
       </nav>
 
@@ -96,7 +99,10 @@
             <button type="button" class="btn btn-primary" id="ui-cta-roadmap" data-jump-view="roadmap" data-jump-target="#domains-section">
               Explore 5 Core Domains →
             </button>
-            <button type="button" class="btn btn-teal" id="ui-cta-cli" data-jump-view="cli" data-jump-target="#icoa-cli-lab">
+            <button type="button" class="btn btn-teal" id="ui-cta-mindmap" data-jump-view="mindmap" data-jump-target="#mindmap-section">
+              Interactive Mind Map
+            </button>
+            <button type="button" class="btn btn-outline-teal" id="ui-cta-cli" data-jump-view="cli" data-jump-target="#icoa-cli-lab">
               ICOA CLI Practice Guide
             </button>
             <a class="btn btn-ghost" id="ui-cta-official" href="https://icoa-official.org/" target="_blank" rel="noopener noreferrer">
@@ -232,7 +238,75 @@
       </section>
     </section>
 
-    <!-- ==================== VIEW 2: ICOA CLI Practice Guide ==================== -->
+    <!-- ==================== VIEW 2: Interactive Mind Map ==================== -->
+    <section id="view-mindmap" class="view-panel" aria-label="Interactive Knowledge Mind Map">
+      <section class="section-block" id="mindmap-section">
+        <div class="section-head">
+          <div>
+            <span class="layer-tag" id="ui-mm-tag">VISUAL OVERVIEW · INTERACTIVE KNOWLEDGE MIND MAP</span>
+            <h2 id="ui-mm-title">ICOA 2027 Knowledge Point Mind Map</h2>
+            <p class="section-lead" id="ui-mm-lead"></p>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn btn-outline-teal" id="mm-export-svg">Export SVG</button>
+          </div>
+        </div>
+
+        <div class="mm-shell" id="mm-workspace-shell">
+          <!-- Mind Map Controls Bar -->
+          <div class="mm-toolbar">
+            <div class="mm-toolbar-group">
+              <div class="pill-group" role="group" aria-label="Mind map layout">
+                <button type="button" class="pill is-active" data-mm-layout="bilateral" id="ui-mm-layout-bi">Bilateral</button>
+                <button type="button" class="pill" data-mm-layout="tree" id="ui-mm-layout-tree">Left → Right</button>
+              </div>
+              <div class="pill-group" role="group" aria-label="Expand presets">
+                <button type="button" class="pill is-active" data-mm-preset="all" id="ui-mm-preset-all">Expand All</button>
+                <button type="button" class="pill" data-mm-preset="tier1" id="ui-mm-preset-t1">Tier 1 Only</button>
+                <button type="button" class="pill" data-mm-preset="domains" id="ui-mm-preset-dom">Domains Only</button>
+              </div>
+            </div>
+
+            <div class="mm-toolbar-right">
+              <div class="mm-search-wrap">
+                <input
+                  type="search"
+                  id="mm-search"
+                  placeholder="Highlight node (e.g., RSA, tshark, Z3, Gandalf, Seed)..."
+                  autocomplete="off"
+                />
+                <span class="mm-search-badge" id="mm-search-count" hidden></span>
+              </div>
+
+              <div class="mm-zoom-group">
+                <button type="button" class="icon-btn mm-tool-btn" id="mm-zoom-out" title="Zoom out" aria-label="Zoom out">−</button>
+                <span class="mm-zoom-pct" id="mm-zoom-pct">100%</span>
+                <button type="button" class="icon-btn mm-tool-btn" id="mm-zoom-in" title="Zoom in" aria-label="Zoom in">+</button>
+                <button type="button" class="pill mm-action-pill" id="mm-fit">Fit</button>
+                <button type="button" class="pill mm-action-pill" id="mm-fullscreen">Fullscreen</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Canvas + Inspector Split -->
+          <div class="mm-stage">
+            <div class="mm-canvas-wrap">
+              <svg id="mindmap-svg" class="mm-svg" role="img" aria-label="ICOA 2027 Interactive Knowledge Mind Map"></svg>
+              <div class="mm-legend">
+                <span class="mm-legend-item"><i class="mm-dot dot-teal"></i><span id="ui-mm-leg-t1">Tier 1 Baseline</span></span>
+                <span class="mm-legend-item"><i class="mm-dot dot-amber"></i><span id="ui-mm-leg-t2">Tier 2 Advanced</span></span>
+                <span class="mm-legend-item"><i class="mm-dot dot-emerald"></i><span id="ui-mm-leg-done">Completed</span></span>
+                <span class="mm-legend-hint" id="ui-mm-leg-hint">Drag to pan · Wheel to zoom · Click node to inspect</span>
+              </div>
+            </div>
+
+            <aside class="mm-inspector" id="mm-inspector" aria-label="Selected node details"></aside>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== VIEW 3: ICOA CLI Practice Guide ==================== -->
     <section id="view-cli" class="view-panel" aria-label="ICOA CLI Practice Guide">
       <section class="section-block" id="icoa-cli-lab">
         <div class="section-head">
@@ -369,6 +443,7 @@
       <div class="footer-links">
         <a id="ui-footer-repo" href="https://github.com/JackHons/icoa-training-guide" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
         <a id="ui-footer-guide" href="https://github.com/JackHons/icoa-training-guide/blob/master/docs/icoa-cli-guide.md" target="_blank" rel="noopener noreferrer">ICOA CLI Guide</a>
+        <a id="ui-footer-mindmap" href="https://github.com/JackHons/icoa-training-guide/blob/master/docs/mindmap.md" target="_blank" rel="noopener noreferrer">Markdown Mind Map</a>
         <a id="ui-footer-data" href="https://github.com/JackHons/icoa-training-guide/blob/master/data/roadmap.js" target="_blank" rel="noopener noreferrer">Edit Data Source</a>
       </div>
     </div>
@@ -378,6 +453,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
   <script defer src="data/roadmap.js"></script>
+  <script defer src="js/mindmap.js"></script>
   <script defer src="js/app.js"></script>
 </body>
 </html>

@@ -1168,6 +1168,274 @@ html[data-theme="light"] .accent-gradient {
   color: #5eead4;
 }
 
+/* ==================== Interactive Mind Map View ==================== */
+.mm-shell {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+.mm-shell.is-fullscreen {
+  position: fixed;
+  inset: 14px;
+  z-index: 100;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+
+.mm-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding: 12px 16px;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+}
+
+.mm-toolbar-group,
+.mm-toolbar-right,
+.mm-zoom-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.mm-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.mm-search-wrap input {
+  width: 240px;
+  padding: 7px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.82rem;
+}
+
+.mm-search-wrap input:focus {
+  outline: 2px solid rgba(45, 212, 191, 0.35);
+  border-color: var(--primary);
+}
+
+.mm-search-badge {
+  margin-left: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--amber-soft);
+  color: var(--amber);
+  white-space: nowrap;
+}
+
+.mm-tool-btn {
+  width: 30px;
+  height: 30px;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+}
+
+.mm-zoom-pct {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  min-width: 42px;
+  text-align: center;
+}
+
+.mm-action-pill {
+  padding: 5px 11px;
+  font-size: 0.76rem;
+}
+
+.mm-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  min-height: 660px;
+}
+
+.mm-shell.is-fullscreen .mm-stage {
+  flex: 1;
+  min-height: 0;
+}
+
+.mm-canvas-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 660px;
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 22px 22px;
+  overflow: hidden;
+}
+
+.mm-shell.is-fullscreen .mm-canvas-wrap {
+  min-height: 0;
+}
+
+.mm-svg {
+  width: 100%;
+  flex: 1;
+  min-height: 610px;
+  display: block;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.mm-svg.is-dragging {
+  cursor: grabbing;
+}
+
+.mm-node:hover rect {
+  filter: brightness(1.08);
+}
+
+.mm-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  padding: 9px 16px;
+  background: var(--bg-elevated);
+  border-top: 1px solid var(--border);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.mm-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mm-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.mm-dot.dot-teal { background: var(--teal); }
+.mm-dot.dot-amber { background: var(--amber); }
+.mm-dot.dot-emerald { background: var(--emerald); }
+
+.mm-legend-hint {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-dim);
+}
+
+/* Mind Map Inspector */
+.mm-inspector {
+  border-left: 1px solid var(--border);
+  background: var(--bg-card);
+  padding: 18px 20px;
+  overflow-y: auto;
+  max-height: 700px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mm-shell.is-fullscreen .mm-inspector {
+  max-height: none;
+}
+
+.mm-inspector-empty {
+  margin: auto 0;
+  text-align: center;
+  padding: 24px 10px;
+  color: var(--text-muted);
+}
+
+.mm-inspector-icon {
+  font-size: 2rem;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.mm-inspector-empty h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.mm-inspector-empty p {
+  margin: 0;
+  font-size: 0.84rem;
+}
+
+.mm-ins-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mm-ins-check {
+  padding: 6px 11px;
+  font-size: 0.78rem;
+}
+
+.mm-ins-title {
+  margin: 0;
+  font-size: 1.04rem;
+  line-height: 1.35;
+}
+
+.mm-ins-desc {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.mm-ins-section h4 {
+  margin: 0 0 8px;
+  font-size: 0.76rem;
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.mm-ins-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mm-ins-cmds {
+  display: grid;
+  gap: 8px;
+}
+
+.mm-ins-foot {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+}
+
+.mm-ins-jump {
+  width: 100%;
+  font-size: 0.82rem;
+}
+
 /* ==================== WSL Lab View ==================== */
 .wsl-banner {
   display: flex;
@@ -1677,8 +1945,24 @@ html[data-theme="light"] .accent-gradient {
   .platforms-grid,
   .readiness-grid,
   .strategy-grid,
-  .cheatsheet-grid {
+  .cheatsheet-grid,
+  .mm-stage {
     grid-template-columns: 1fr;
+  }
+  .mm-inspector {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+    max-height: none;
+  }
+  .mm-canvas-wrap,
+  .mm-svg {
+    min-height: 480px;
+  }
+  .mm-legend-hint {
+    margin-left: 0;
+  }
+  .mm-search-wrap input {
+    width: 190px;
   }
 }
 

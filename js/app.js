@@ -166,6 +166,7 @@
     setText("ui-brand-sub", s.brandSub);
 
     setText("ui-tab-roadmap", s.tabs.roadmap);
+    setText("ui-tab-mindmap", s.tabs.mindmap);
     setText("ui-tab-cli", s.tabs.cli);
     setText("ui-tab-platforms", s.tabs.platforms);
     setText("ui-tab-readiness", s.tabs.readiness);
@@ -188,6 +189,7 @@
     setText("ui-hero-h1-accent", s.heroH1Accent);
     setText("hero-desc", s.heroDesc);
     setText("ui-cta-roadmap", s.ctaRoadmap);
+    setText("ui-cta-mindmap", s.ctaMindmap);
     setText("ui-cta-cli", s.ctaCli);
     setText("ui-cta-official", s.ctaOfficial);
     setText("ui-cta-mcs", s.ctaMcs);
@@ -274,7 +276,30 @@
     setText("ui-footer-guide", s.footerLinkGuide);
     const footerGuide = document.getElementById("ui-footer-guide");
     if (footerGuide) footerGuide.href = DATA.meta.guideUrl[state.lang];
+    setText("ui-footer-mindmap", s.footerLinkMindmap);
     setText("ui-footer-data", s.footerLinkData);
+
+    // Mind map static strings
+    const mmUi = s.mindmap;
+    setText("ui-mm-tag", mmUi.tag);
+    setText("ui-mm-title", mmUi.title);
+    setText("ui-mm-lead", mmUi.lead);
+    setText("mm-export-svg", mmUi.btnExportSvg);
+    setText("ui-mm-layout-bi", mmUi.layoutBilateral);
+    setText("ui-mm-layout-tree", mmUi.layoutTree);
+    setText("ui-mm-preset-all", mmUi.presetAll);
+    setText("ui-mm-preset-t1", mmUi.presetTier1);
+    setText("ui-mm-preset-dom", mmUi.presetDomains);
+    const mmSearch = document.getElementById("mm-search");
+    if (mmSearch) mmSearch.placeholder = mmUi.searchPlaceholder;
+    setText("mm-fit", mmUi.btnFit);
+    const fsShell = document.getElementById("mm-workspace-shell");
+    const isFs = fsShell && fsShell.classList.contains("is-fullscreen");
+    setText("mm-fullscreen", isFs ? mmUi.btnExitFullscreen : mmUi.btnFullscreen);
+    setText("ui-mm-leg-t1", mmUi.legendT1);
+    setText("ui-mm-leg-t2", mmUi.legendT2);
+    setText("ui-mm-leg-done", mmUi.legendDone);
+    setText("ui-mm-leg-hint", mmUi.legendHint);
   }
 
   /* ---------- Theme ---------- */
@@ -292,6 +317,7 @@
       btn.addEventListener("click", () => {
         const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
         applyTheme(next);
+        if (window.ICOA_MINDMAP) window.ICOA_MINDMAP.render(false);
         try {
           localStorage.setItem(THEME_KEY, next);
         } catch {
@@ -309,7 +335,7 @@
 
   /* ---------- View Navigation ---------- */
   function switchView(viewName, scrollSelector) {
-    const valid = ["roadmap", "cli", "platforms", "readiness"];
+    const valid = ["roadmap", "mindmap", "cli", "platforms", "readiness"];
     const targetView = valid.includes(viewName) ? viewName : "roadmap";
     state.view = targetView;
 
@@ -319,6 +345,10 @@
     document.querySelectorAll(".nav-tab").forEach((tab) => {
       tab.classList.toggle("is-active", tab.dataset.view === targetView);
     });
+
+    if (targetView === "mindmap" && window.ICOA_MINDMAP) {
+      requestAnimationFrame(() => window.ICOA_MINDMAP.render(true));
+    }
 
     if (scrollSelector) {
       requestAnimationFrame(() => {
@@ -333,7 +363,9 @@
   }
 
   function handleInternalAnchor(hash) {
-    if (hash === "#icoa-cli-lab" || hash === "#icoa-ai-discipline" || hash === "#wsl-lab" || hash === "#wsl-ai-discipline") {
+    if (hash === "#mindmap" || hash === "#mindmap-section") {
+      switchView("mindmap", "#mindmap-section");
+    } else if (hash === "#icoa-cli-lab" || hash === "#icoa-ai-discipline" || hash === "#wsl-lab" || hash === "#wsl-ai-discipline") {
       const normalized =
         hash === "#wsl-lab" ? "#icoa-cli-lab" : hash === "#wsl-ai-discipline" ? "#icoa-ai-discipline" : hash;
       switchView("cli", normalized);
@@ -1046,6 +1078,9 @@
       if (state.view === "roadmap" && (state.tierFilter === "todo" || state.tierFilter === "done")) {
         renderDomains();
       }
+      if (window.ICOA_MINDMAP) {
+        window.ICOA_MINDMAP.render(false);
+      }
     });
 
     // Roadmap search & filters
@@ -1133,11 +1168,48 @@
     renderPlatforms();
     renderReadinessAndStrategy();
     updateStats();
+    if (window.ICOA_MINDMAP) {
+      window.ICOA_MINDMAP.render(state.view === "mindmap");
+    }
+  }
+
+  function initMindMap() {
+    if (!window.ICOA_MINDMAP) return;
+    window.ICOA_MINDMAP.init({
+      t,
+      ui,
+      getLang: () => state.lang,
+      getChecked: () => state.checked,
+      showToast,
+      toggleCheck: (id) => {
+        if (state.checked[id]) delete state.checked[id];
+        else state.checked[id] = true;
+        saveChecked();
+        renderPrerequisites();
+        renderDomains();
+        renderReadinessAndStrategy();
+        updateStats();
+        window.ICOA_MINDMAP.render(false);
+      },
+      jumpToRoadmapDomain: (domainId) => {
+        if (domainId === "prereq") {
+          switchView("roadmap", "#prerequisites-section");
+          return;
+        }
+        state.domainFilter = domainId;
+        document
+          .querySelectorAll("#domain-filter-pills .pill")
+          .forEach((p) => p.classList.toggle("is-active", p.dataset.domain === domainId));
+        renderDomains();
+        switchView("roadmap", `#domain-${domainId}`);
+      }
+    });
   }
 
   function init() {
     initTheme();
     renderAll();
+    initMindMap();
     bindEvents();
     initTimer();
     initProgressTools();

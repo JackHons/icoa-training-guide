@@ -6,6 +6,7 @@
 > Strategy: **"Widen Your Breadth First, Eliminate Zero-Score Blind Spots, Then Deepen Strategically"**
 
 🌐 **Live Interactive Website (GitHub Pages):** <https://jackhons.github.io/icoa-training-guide/>  
+🧠 **Interactive Knowledge Mind Map:** [Web Mind Map](https://jackhons.github.io/icoa-training-guide/#mindmap) · [Mermaid Markdown](docs/mindmap.md)  
 📘 **ICOA CLI Practice Guide:** [English](docs/icoa-cli-guide.md) · [繁體中文（書面語）](docs/icoa-cli-guide.zh-Hant.md)  
 🏛️ **Official References:** [ICOA Official Platform](https://icoa-official.org/) · [Macao Computer Society (MCS)](https://www.mcs.mo/)
 
@@ -15,6 +16,7 @@
 
 - **Bilingual Switcher (Default: English / 繁體中文書面語):** One-click `EN | 中文` toggle in the header with persistent preference.
 - **4-Layer Unlock Roadmap:** Covers Hard Prerequisites (CLI / Python / AI Token Discipline) → 5 Core Knowledge Domains (Tier 1 Breadth Baseline & Tier 2 Selective Depth) → 6-Point Breadth Readiness Self-Check → Pre-Selection Format Notes & Exam Iron Rules.
+- **Interactive Knowledge Mind Map (`02 Mind Map`):** Built-in zero-dependency SVG mind map supporting Bilateral and Left-to-Right layouts, pan/zoom/fullscreen, Tier 1 focus preset, live search highlighting, node detail & direct platform inspector, synchronized completion checkboxes, and standalone SVG export.
 - **Direct Knowledge-to-Platform Mapping:** Every topic links directly to targeted practice tracks (CryptoHack modules, picoGym, Root-Me Forensics/Cracking, pwn.college, Lakera Gandalf, Dreadnode Crucible, CyberDefenders, HTB Sherlocks, Farama Gymnasium, MuJoCo, and official CLI manuals).
 - **ICOA CLI 6-Step Practice Curriculum:** Verified against `ICOA CLI v2.19.720`, walking through `icoa doctor`, `icoa setup` ladder (`mujoco` / `aienv` / `env`), all 5 free built-in demos (`exam demo`, `ctf4ai`, `demo2`, `demo3`, `sim`/`eai`), `tmux` split workflow, 38 zero-cost `icoa ref` sheets, tiered Hint budgets, and daily CLI mini-drills.
 - **Local Progress Tracking & Stop-Loss Timer:** Auto-saved to `localStorage` with JSON export/import, live search & filtering, Dark/Light themes, and a 15 / 25 / 30-minute exam triage & stop-loss countdown.
@@ -64,8 +66,10 @@ Full step-by-step practice curriculum & daily CLI mini-drills:
 ├── data/
 │   └── roadmap.js                # Bilingual single source of truth (EN / 繁體中文書面語)
 ├── js/
+│   ├── mindmap.js                # Interactive SVG mind map engine (pan, zoom, inspector, SVG export)
 │   └── app.js                    # i18n switcher, filters, localStorage, copy & timer logic
 ├── docs/
+│   ├── mindmap.md                # Bilingual Mermaid knowledge mind map for direct GitHub viewing
 │   ├── icoa-cli-guide.md         # Standalone ICOA CLI Practice Guide (English)
 │   └── icoa-cli-guide.zh-Hant.md # Standalone ICOA CLI Practice Guide (繁體中文書面語)
 ├── .github/workflows/
