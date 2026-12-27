@@ -821,22 +821,35 @@
           );
         }
 
-        // Completion check circle
+        // Completion check circle (transparent fill + generous hit area so unchecked circles are easily clickable)
         const cx = node.w - 15;
         const cy = node.h / 2;
-        g.appendChild(
+        const checkG = el("g", {
+          "data-mm-check": node.checkId,
+          style: "cursor: pointer;"
+        });
+        checkG.appendChild(
+          el("circle", {
+            cx,
+            cy,
+            r: 12,
+            fill: "transparent",
+            "pointer-events": "all"
+          })
+        );
+        checkG.appendChild(
           el("circle", {
             cx,
             cy,
             r: 7.5,
-            fill: node.done ? doneGreen : "none",
+            fill: node.done ? doneGreen : "transparent",
             stroke: node.done ? doneGreen : borderSubtle,
             "stroke-width": 1.5,
-            "data-mm-check": node.checkId
+            "pointer-events": "none"
           })
         );
         if (node.done) {
-          g.appendChild(
+          checkG.appendChild(
             el("path", {
               d: `M ${cx - 3.2} ${cy} L ${cx - 0.8} ${cy + 2.6} L ${cx + 3.6} ${cy - 2.6}`,
               fill: "none",
@@ -848,6 +861,7 @@
             })
           );
         }
+        g.appendChild(checkG);
       }
 
       // Collapse / Expand pill button on outer edge of branch nodes
@@ -863,10 +877,18 @@
         });
         toggleG.appendChild(
           el("circle", {
+            r: 14,
+            fill: "transparent",
+            "pointer-events": "all"
+          })
+        );
+        toggleG.appendChild(
+          el("circle", {
             r: 9,
             fill: isCollapsed ? col : cardBg,
             stroke: col,
-            "stroke-width": 1.5
+            "stroke-width": 1.5,
+            "pointer-events": "none"
           })
         );
         toggleG.appendChild(
@@ -1128,26 +1150,34 @@
       mm.dragStartY = e.clientY;
       mm.dragOriginTx = mm.tx;
       mm.dragOriginTy = mm.ty;
-      svg.classList.add("is-dragging");
-      svg.setPointerCapture(e.pointerId);
     });
 
-    svg.addEventListener("pointermove", (e) => {
+    window.addEventListener("pointermove", (e) => {
       if (!mm.isDragging) return;
       const dx = e.clientX - mm.dragStartX;
       const dy = e.clientY - mm.dragStartY;
-      if (Math.abs(dx) > 4 || Math.abs(dy) > 4) mm.dragMoved = true;
-      mm.tx = mm.dragOriginTx + dx;
-      mm.ty = mm.dragOriginTy + dy;
-      applyTransform();
+      if (!mm.dragMoved && (Math.abs(dx) > 5 || Math.abs(dy) > 5)) {
+        mm.dragMoved = true;
+        svg.classList.add("is-dragging");
+      }
+      if (mm.dragMoved) {
+        mm.tx = mm.dragOriginTx + dx;
+        mm.ty = mm.dragOriginTy + dy;
+        applyTransform();
+      }
     });
 
     const endDrag = () => {
+      if (!mm.isDragging) return;
       mm.isDragging = false;
       svg.classList.remove("is-dragging");
+      // Reset dragMoved right after the click event tick so subsequent clicks always work
+      setTimeout(() => {
+        mm.dragMoved = false;
+      }, 0);
     };
-    svg.addEventListener("pointerup", endDrag);
-    svg.addEventListener("pointercancel", endDrag);
+    window.addEventListener("pointerup", endDrag);
+    window.addEventListener("pointercancel", endDrag);
 
     svg.addEventListener(
       "wheel",
@@ -1166,6 +1196,7 @@
       if (checkCircle) {
         e.stopPropagation();
         const cid = checkCircle.getAttribute("data-mm-check");
+        mm.selectedId = cid;
         mm.api.toggleCheck(cid);
         return;
       }
@@ -1186,6 +1217,17 @@
         mm.selectedId = nid;
         renderSvg(false);
       }
+    });
+
+    svg.addEventListener("dblclick", (e) => {
+      const nodeEl = e.target.closest("[data-mm-id]");
+      if (!nodeEl) return;
+      const nid = nodeEl.getAttribute("data-mm-id");
+      const node = mm.nodesById.get(nid);
+      if (!node || node.kind === "root" || !node.children.length) return;
+      if (mm.collapsed.has(nid)) mm.collapsed.delete(nid);
+      else mm.collapsed.add(nid);
+      renderSvg(false);
     });
 
     // Inspector interactions
