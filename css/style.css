@@ -504,6 +504,7 @@ html[data-theme="light"] .accent-gradient {
 .fill-cyan { background: linear-gradient(90deg, #0284c7, #38bdf8); }
 .fill-amber { background: linear-gradient(90deg, #d97706, #fbbf24); }
 .fill-emerald { background: linear-gradient(90deg, #059669, #34d399); }
+.fill-violet { background: linear-gradient(90deg, #7c3aed, #c084fc); }
 
 .stats-footnote {
   margin: 14px 0 0;
@@ -1436,6 +1437,315 @@ html[data-theme="light"] .accent-gradient {
   font-size: 0.82rem;
 }
 
+/* ==================== Practice Drills & 5 Official Demos ==================== */
+.drills-stack,
+.demos-stack {
+  display: grid;
+  gap: 20px;
+}
+
+.drill-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  gap: 14px;
+}
+
+.drill-card.is-solved {
+  border-color: rgba(16, 185, 129, 0.5);
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.05), var(--bg-card) 35%);
+}
+
+.drill-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.drill-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.drill-solved-pill {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--emerald-soft);
+  color: var(--emerald);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+}
+
+.drill-title {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.35;
+}
+
+.drill-prompt {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  white-space: pre-line;
+}
+
+.drill-prompt code {
+  background: rgba(148, 163, 184, 0.14);
+  padding: 1px 5px;
+  border-radius: 5px;
+  color: var(--text);
+  font-size: 0.84em;
+}
+
+.mcq-grid {
+  display: grid;
+  gap: 8px;
+}
+
+.mcq-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  width: 100%;
+  text-align: left;
+  padding: 11px 14px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.87rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.mcq-option:hover {
+  border-color: var(--primary);
+}
+
+.mcq-option.is-selected {
+  border-color: var(--primary);
+  background: var(--teal-soft);
+}
+
+.mcq-option.is-correct {
+  border-color: var(--emerald);
+  background: var(--emerald-soft);
+}
+
+.mcq-option.is-wrong {
+  border-color: var(--rose);
+  background: var(--rose-soft);
+}
+
+.mcq-key {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  flex-shrink: 0;
+}
+
+.drill-input-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.drill-input {
+  flex: 1;
+  min-width: 220px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+}
+
+.drill-input:focus {
+  outline: 2px solid rgba(45, 212, 191, 0.35);
+  border-color: var(--primary);
+}
+
+.drill-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.drill-feedback {
+  padding: 9px 13px;
+  border-radius: 9px;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.drill-feedback.ok {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+  border: 1px solid rgba(16, 185, 129, 0.38);
+}
+
+.drill-feedback.err {
+  background: var(--rose-soft);
+  color: var(--rose);
+  border: 1px solid rgba(244, 63, 94, 0.38);
+}
+
+.drill-drawer {
+  padding: 13px 15px;
+  border-radius: 11px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  display: grid;
+  gap: 10px;
+}
+
+.drill-drawer strong {
+  color: var(--text);
+}
+
+.drill-drawer code {
+  background: rgba(148, 163, 184, 0.14);
+  padding: 1px 5px;
+  border-radius: 5px;
+  color: var(--text);
+  font-size: 0.83em;
+}
+
+/* 5 Official Demos Deep-Dive Cards */
+.demo-deep-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  gap: 16px;
+}
+
+.demo-deep-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.demo-deep-head h3 {
+  margin: 6px 0 4px;
+  font-size: 1.15rem;
+}
+
+.demo-deep-summary {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  max-width: 78ch;
+}
+
+.demo-deep-summary code {
+  background: rgba(148, 163, 184, 0.14);
+  padding: 1px 5px;
+  border-radius: 5px;
+  color: var(--text);
+  font-size: 0.84em;
+}
+
+.demo-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.demo-subbox {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.demo-subbox h4 {
+  margin: 0 0 9px;
+  font-size: 0.82rem;
+  font-family: var(--font-mono);
+  color: var(--primary);
+  letter-spacing: 0.03em;
+}
+
+.demo-subbox ul,
+.demo-subbox ol {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.demo-subbox code {
+  background: rgba(148, 163, 184, 0.14);
+  padding: 1px 5px;
+  border-radius: 5px;
+  color: var(--text);
+  font-size: 0.82em;
+}
+
+.demo-controls-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.demo-ctrl-chip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 11px;
+  border-radius: 9px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  font-size: 0.8rem;
+}
+
+.demo-ctrl-chip code {
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 0.78rem;
+}
+
+.demo-ctrl-chip span {
+  color: var(--text-muted);
+}
+
+.domain-practice-row {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 6px;
+}
+
 /* ==================== WSL Lab View ==================== */
 .wsl-banner {
   display: flex;
@@ -1946,6 +2256,8 @@ html[data-theme="light"] .accent-gradient {
   .readiness-grid,
   .strategy-grid,
   .cheatsheet-grid,
+  .demo-cols,
+  .demo-controls-grid,
   .mm-stage {
     grid-template-columns: 1fr;
   }

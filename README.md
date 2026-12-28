@@ -7,7 +7,8 @@
 
 🌐 **Live Interactive Website (GitHub Pages):** <https://jackhons.github.io/icoa-training-guide/>  
 🧠 **Interactive Knowledge Mind Map:** [Web Mind Map](https://jackhons.github.io/icoa-training-guide/#mindmap) · [Mermaid Markdown](docs/mindmap.md)  
-📘 **ICOA CLI Practice Guide:** [English](docs/icoa-cli-guide.md) · [繁體中文（書面語）](docs/icoa-cli-guide.zh-Hant.md)  
+🧪 **Module Practice Question Bank (20 Drills):** <https://jackhons.github.io/icoa-training-guide/#drills>  
+📘 **ICOA CLI Practice Guide (5 Free Demos Deep-Dive):** [Web Guide](https://jackhons.github.io/icoa-training-guide/#cli-demos) · [English MD](docs/icoa-cli-guide.md) · [繁體中文（書面語）MD](docs/icoa-cli-guide.zh-Hant.md)  
 🏛️ **Official References:** [ICOA Official Platform](https://icoa-official.org/) · [Macao Computer Society (MCS)](https://www.mcs.mo/)
 
 ---
@@ -18,7 +19,8 @@
 - **4-Layer Unlock Roadmap:** Covers Hard Prerequisites (CLI / Python / AI Token Discipline) → 5 Core Knowledge Domains (Tier 1 Breadth Baseline & Tier 2 Selective Depth) → 6-Point Breadth Readiness Self-Check → Pre-Selection Format Notes & Exam Iron Rules.
 - **Interactive Knowledge Mind Map (`02 Mind Map`):** Built-in zero-dependency SVG mind map supporting Bilateral and Left-to-Right layouts, pan/zoom/fullscreen, Tier 1 focus preset, live search highlighting, node detail & direct platform inspector, synchronized completion checkboxes, and standalone SVG export.
 - **Direct Knowledge-to-Platform Mapping:** Every topic links directly to targeted practice tracks (CryptoHack modules, picoGym, Root-Me Forensics/Cracking, pwn.college, Lakera Gandalf, Dreadnode Crucible, CyberDefenders, HTB Sherlocks, Farama Gymnasium, MuJoCo, and official CLI manuals).
-- **ICOA CLI 6-Step Practice Curriculum:** Verified against `ICOA CLI v2.19.720`, walking through `icoa doctor`, `icoa setup` ladder (`mujoco` / `aienv` / `env`), all 5 free built-in demos (`exam demo`, `ctf4ai`, `demo2`, `demo3`, `sim`/`eai`), `tmux` split workflow, 38 zero-cost `icoa ref` sheets, tiered Hint budgets, and daily CLI mini-drills.
+- **20 Module Practice Drills (`03 Practice Drills`):** Hands-on flag/value challenges (layered decoding, single-byte XOR, textbook RSA `e=3`, PNG magic bytes repair, DNS exfiltration, static XOR reversing, Z3 keycheck, `.npy` weight auditing, 1D robot boundary trace) plus selection-style MCQs mapped 1-to-1 to all 6 modules, with instant grading, progressive hints, and verified copyable CLI/Python solver scripts.
+- **5 Free Official ICOA CLI Demos Deep-Dive (`04 ICOA CLI Guide`):** Verified against `ICOA CLI v2.19.720`, providing detailed knowledge points, interactive controls, and step-by-step walkthroughs for `icoa exam demo` / `demo-retry`, `icoa ctf4ai` (`koala` 3,000-token guardrail), `icoa demo2` (10-card VLA + MuJoCo), `icoa demo3` (all 6 AIO 2026 problems `P1`–`P6`), and `icoa learn` (`LEARNDEMO01`) / `icoa sim` / `icoa eai`.
 - **Local Progress Tracking & Stop-Loss Timer:** Auto-saved to `localStorage` with JSON export/import, live search & filtering, Dark/Light themes, and a 15 / 25 / 30-minute exam triage & stop-loss countdown.
 - **Zero-Build Static Architecture:** Works directly on GitHub Pages or locally by opening `index.html`; all bilingual curriculum data lives in [`data/roadmap.js`](data/roadmap.js).
 
@@ -64,7 +66,8 @@ Full step-by-step practice curriculum & daily CLI mini-drills:
 ├── css/
 │   └── style.css                 # Dark / light dual-theme responsive styles
 ├── data/
-│   └── roadmap.js                # Bilingual single source of truth (EN / 繁體中文書面語)
+│   ├── roadmap.js                # Bilingual single source of truth (EN / 繁體中文書面語)
+│   └── practice.js               # 20 module practice drills & 5 official CLI demo deep-dives
 ├── js/
 │   ├── mindmap.js                # Interactive SVG mind map engine (pan, zoom, inspector, SVG export)
 │   └── app.js                    # i18n switcher, filters, localStorage, copy & timer logic

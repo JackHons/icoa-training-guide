@@ -38,14 +38,17 @@
         <button type="button" class="nav-tab" data-view="mindmap">
           <span class="tab-num">02</span><span id="ui-tab-mindmap">Mind Map</span>
         </button>
+        <button type="button" class="nav-tab" data-view="drills">
+          <span class="tab-num">03</span><span id="ui-tab-drills">Practice Drills</span>
+        </button>
         <button type="button" class="nav-tab" data-view="cli">
-          <span class="tab-num">03</span><span id="ui-tab-cli">ICOA CLI Guide</span>
+          <span class="tab-num">04</span><span id="ui-tab-cli">ICOA CLI Guide</span>
         </button>
         <button type="button" class="nav-tab" data-view="platforms">
-          <span class="tab-num">04</span><span id="ui-tab-platforms">Practice Platforms</span>
+          <span class="tab-num">05</span><span id="ui-tab-platforms">Practice Platforms</span>
         </button>
         <button type="button" class="nav-tab" data-view="readiness">
-          <span class="tab-num">05</span><span id="ui-tab-readiness">Self-Check &amp; Strategy</span>
+          <span class="tab-num">06</span><span id="ui-tab-readiness">Self-Check &amp; Strategy</span>
         </button>
       </nav>
 
@@ -102,7 +105,10 @@
             <button type="button" class="btn btn-teal" id="ui-cta-mindmap" data-jump-view="mindmap" data-jump-target="#mindmap-section">
               Interactive Mind Map
             </button>
-            <button type="button" class="btn btn-outline-teal" id="ui-cta-cli" data-jump-view="cli" data-jump-target="#icoa-cli-lab">
+            <button type="button" class="btn btn-outline-teal" id="ui-cta-drills" data-jump-view="drills" data-jump-target="#drills-section">
+              Module Practice Drills (20 Qs)
+            </button>
+            <button type="button" class="btn btn-ghost" id="ui-cta-cli" data-jump-view="cli" data-jump-target="#cli-demos">
               ICOA CLI Practice Guide
             </button>
             <a class="btn btn-ghost" id="ui-cta-official" href="https://icoa-official.org/" target="_blank" rel="noopener noreferrer">
@@ -156,6 +162,14 @@
                 <span class="meter-count" id="stat-ready-text">0 / 6</span>
               </div>
               <div class="meter-track"><div class="meter-fill fill-emerald" id="stat-ready-bar" style="width: 0%"></div></div>
+            </div>
+
+            <div class="meter-row">
+              <div class="meter-meta">
+                <span class="meter-label" id="ui-meter-drills">Module Practice Drills Solved</span>
+                <span class="meter-count" id="stat-drills-text">0 / 20</span>
+              </div>
+              <div class="meter-track"><div class="meter-fill fill-violet" id="stat-drills-bar" style="width: 0%"></div></div>
             </div>
           </div>
 
@@ -306,14 +320,53 @@
       </section>
     </section>
 
-    <!-- ==================== VIEW 3: ICOA CLI Practice Guide ==================== -->
-    <section id="view-cli" class="view-panel" aria-label="ICOA CLI Practice Guide">
-      <section class="section-block" id="icoa-cli-lab">
+    <!-- ==================== VIEW 3: Module Practice Drills ==================== -->
+    <section id="view-drills" class="view-panel" aria-label="Module Practice Question Bank">
+      <section class="section-block" id="drills-section">
         <div class="section-head">
           <div>
-            <span class="layer-tag" id="ui-cli-tag">HANDS-ON LAB · ICOA CLI PRACTICE GUIDE</span>
-            <h2 id="ui-cli-title">ICOA CLI End-to-End Practice Guide</h2>
-            <p class="section-lead" id="cli-intro"></p>
+            <span class="layer-tag" id="ui-drills-tag">HANDS-ON DRILLS · MODULE PRACTICE QUESTION BANK</span>
+            <h2 id="ui-drills-title">Connect Every Module to Real Exam &amp; CTF Questions (20 Drills)</h2>
+            <p class="section-lead" id="ui-drills-lead"></p>
+          </div>
+          <div class="readiness-badge">
+            <span class="readiness-score" id="drills-score-big">0 / 20</span>
+            <span class="readiness-caption" id="ui-drills-score-label">Drills Solved</span>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-groups">
+            <div class="pill-group" id="drill-module-pills" role="group" aria-label="Drill module filter">
+              <button type="button" class="pill is-active" data-dmod="all" id="ui-dmod-all">All Modules (20)</button>
+              <button type="button" class="pill" data-dmod="prereq" id="ui-dmod-prereq">00 Prerequisites</button>
+              <button type="button" class="pill" data-dmod="crypto" id="ui-dmod-crypto">01 Crypto</button>
+              <button type="button" class="pill" data-dmod="forensics" id="ui-dmod-forensics">02 Forensics</button>
+              <button type="button" class="pill" data-dmod="reverse" id="ui-dmod-reverse">03 Reverse</button>
+              <button type="button" class="pill" data-dmod="ctf4ai" id="ui-dmod-ai">04 CTF4AI</button>
+              <button type="button" class="pill" data-dmod="ctf4eai" id="ui-dmod-eai">05 CTF4EAI</button>
+            </div>
+            <div class="pill-group" id="drill-status-pills" role="group" aria-label="Drill status filter">
+              <button type="button" class="pill is-active" data-dstat="all" id="ui-dstat-all">All</button>
+              <button type="button" class="pill" data-dstat="unsolved" id="ui-dstat-unsolved">Unsolved</button>
+              <button type="button" class="pill" data-dstat="solved" id="ui-dstat-solved">Solved</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="drills-list" class="drills-stack"></div>
+      </section>
+    </section>
+
+    <!-- ==================== VIEW 4: ICOA CLI Practice Guide ==================== -->
+    <section id="view-cli" class="view-panel" aria-label="ICOA CLI Practice Guide">
+      <!-- Deep-Dive: 5 Free Official Demos -->
+      <section class="section-block" id="cli-demos">
+        <div class="section-head">
+          <div>
+            <span class="layer-tag" id="ui-cli-demos-tag">OFFICIAL FREE DEMOS · DETAILED KNOWLEDGE &amp; WALKTHROUGHS</span>
+            <h2 id="ui-cli-demos-title">5 Free No-Account Official ICOA CLI Demos — Deep-Dive Teaching</h2>
+            <p class="section-lead" id="ui-cli-demos-lead"></p>
           </div>
           <div class="head-actions">
             <a
@@ -336,6 +389,19 @@
           <div class="wsl-banner-item">
             <span class="wsl-badge badge-amber" id="ui-cli-badge2">No Account Needed</span>
             <span id="ui-cli-badge2-text">exam demo · ctf4ai · demo2 · demo3 · ref &lt;topic&gt; are all free to run immediately</span>
+          </div>
+        </div>
+
+        <div id="cli-demos-container" class="demos-stack"></div>
+      </section>
+
+      <!-- 6-Step Environment Setup & Daily Workflow -->
+      <section class="section-block" id="icoa-cli-lab">
+        <div class="section-head">
+          <div>
+            <span class="layer-tag" id="ui-cli-tag">HANDS-ON LAB · ICOA CLI PRACTICE GUIDE</span>
+            <h2 id="ui-cli-title">ICOA CLI End-to-End Practice Guide</h2>
+            <p class="section-lead" id="cli-intro"></p>
           </div>
         </div>
 
@@ -453,6 +519,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
   <script defer src="data/roadmap.js"></script>
+  <script defer src="data/practice.js"></script>
   <script defer src="js/mindmap.js"></script>
   <script defer src="js/app.js"></script>
 </body>

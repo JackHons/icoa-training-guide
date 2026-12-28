@@ -20,6 +20,12 @@
     searchQuery: "",
     platformDomain: "all",
     platformSearch: "",
+    drillModule: "all",
+    drillStatus: "all",
+    drillChoices: {},
+    drillFeedback: {},
+    drillHintOpen: {},
+    drillSolOpen: {},
     timerSeconds: 25 * 60,
     timerPresetMinutes: 25,
     timerInterval: null,
@@ -167,6 +173,7 @@
 
     setText("ui-tab-roadmap", s.tabs.roadmap);
     setText("ui-tab-mindmap", s.tabs.mindmap);
+    setText("ui-tab-drills", s.tabs.drills);
     setText("ui-tab-cli", s.tabs.cli);
     setText("ui-tab-platforms", s.tabs.platforms);
     setText("ui-tab-readiness", s.tabs.readiness);
@@ -190,6 +197,7 @@
     setText("hero-desc", s.heroDesc);
     setText("ui-cta-roadmap", s.ctaRoadmap);
     setText("ui-cta-mindmap", s.ctaMindmap);
+    setText("ui-cta-drills", s.ctaDrills);
     setText("ui-cta-cli", s.ctaCli);
     setText("ui-cta-official", s.ctaOfficial);
     setText("ui-cta-mcs", s.ctaMcs);
@@ -202,6 +210,7 @@
     setText("ui-meter-pre", s.meterPre);
     setText("ui-meter-t2", s.meterT2);
     setText("ui-meter-ready", s.meterReady);
+    setText("ui-meter-drills", s.meterDrills);
     setText("ui-stats-footnote", s.statsFootnote);
 
     setText("ui-l1-tag", s.layer1Tag);
@@ -227,6 +236,10 @@
     setText("ui-empty-roadmap", s.emptyRoadmap);
     setText("btn-clear-all-filters", s.btnClearFilters);
 
+    setText("ui-cli-demos-tag", s.cliDemosTag);
+    setText("ui-cli-demos-title", s.cliDemosTitle);
+    setText("ui-cli-demos-lead", s.cliDemosLead);
+
     setText("ui-cli-tag", s.cliTag);
     setText("ui-cli-title", s.cliTitle);
     setText("cli-md-link", s.cliMdBtn);
@@ -236,6 +249,23 @@
     setText("ui-cli-badge1-text", s.cliBadge1Text);
     setText("ui-cli-badge2", s.cliBadge2);
     setText("ui-cli-badge2-text", s.cliBadge2Text);
+
+    // Drills static strings
+    const dr = s.drills;
+    setText("ui-drills-tag", dr.tag);
+    setText("ui-drills-title", dr.title);
+    setText("ui-drills-lead", dr.lead);
+    setText("ui-drills-score-label", dr.scoreLabel);
+    setText("ui-dmod-all", dr.filterAll);
+    setText("ui-dmod-prereq", dr.filterPrereq);
+    setText("ui-dmod-crypto", dr.filterCrypto);
+    setText("ui-dmod-forensics", dr.filterForensics);
+    setText("ui-dmod-reverse", dr.filterReverse);
+    setText("ui-dmod-ai", dr.filterAi);
+    setText("ui-dmod-eai", dr.filterEai);
+    setText("ui-dstat-all", dr.statusAll);
+    setText("ui-dstat-unsolved", dr.statusUnsolved);
+    setText("ui-dstat-solved", dr.statusSolved);
 
     setText("ui-plat-tag", s.platTag);
     setText("ui-plat-title", s.platTitle);
@@ -335,7 +365,7 @@
 
   /* ---------- View Navigation ---------- */
   function switchView(viewName, scrollSelector) {
-    const valid = ["roadmap", "mindmap", "cli", "platforms", "readiness"];
+    const valid = ["roadmap", "mindmap", "drills", "cli", "platforms", "readiness"];
     const targetView = valid.includes(viewName) ? viewName : "roadmap";
     state.view = targetView;
 
@@ -365,6 +395,10 @@
   function handleInternalAnchor(hash) {
     if (hash === "#mindmap" || hash === "#mindmap-section") {
       switchView("mindmap", "#mindmap-section");
+    } else if (hash === "#drills" || hash === "#drills-section") {
+      switchView("drills", "#drills-section");
+    } else if (hash === "#cli-demos") {
+      switchView("cli", "#cli-demos");
     } else if (hash === "#icoa-cli-lab" || hash === "#icoa-ai-discipline" || hash === "#wsl-lab" || hash === "#wsl-ai-discipline") {
       const normalized =
         hash === "#wsl-lab" ? "#icoa-cli-lab" : hash === "#wsl-ai-discipline" ? "#icoa-ai-discipline" : hash;
@@ -605,6 +639,8 @@
                 <summary>${escapeHtml(s.cheatsheetSummary(domain.name, domain.cheatsheet.length))}</summary>
                 <div class="cheatsheet-grid">${cheatsHtml}</div>
               </details>
+
+              ${renderDomainPracticeLink(domain.id)}
             </div>
           </article>
         `;
@@ -613,6 +649,278 @@
 
     container.innerHTML = cardsHtml;
     if (emptyEl) emptyEl.hidden = visibleCount > 0;
+  }
+
+  function renderDomainPracticeLink(domainId) {
+    const P = window.ICOA_PRACTICE;
+    if (!P || !P.questions) return "";
+    const count = P.questions.filter((q) => q.module === domainId).length;
+    if (!count) return "";
+    return `
+      <div class="domain-practice-row">
+        <button type="button" class="btn btn-outline-teal" data-open-drills-mod="${escapeHtml(domainId)}">
+          ${escapeHtml(ui().domainPracticeBtn(count))}
+        </button>
+      </div>
+    `;
+  }
+
+  /* ---------- Render View 3: Module Practice Drills ---------- */
+  function renderDrills() {
+    const P = window.ICOA_PRACTICE;
+    const listEl = document.getElementById("drills-list");
+    if (!listEl || !P || !P.questions) return;
+
+    const s = ui();
+    const dr = s.drills;
+
+    const filtered = P.questions.filter((q) => {
+      if (state.drillModule !== "all" && q.module !== state.drillModule) return false;
+      const solved = !!state.checked[q.id];
+      if (state.drillStatus === "solved" && !solved) return false;
+      if (state.drillStatus === "unsolved" && solved) return false;
+      return true;
+    });
+
+    if (filtered.length === 0) {
+      listEl.innerHTML = `<div class="empty-state">${escapeHtml(dr.emptyState)}</div>`;
+      return;
+    }
+
+    listEl.innerHTML = filtered
+      .map((q, idx) => {
+        const solved = !!state.checked[q.id];
+        const fb = state.drillFeedback[q.id];
+        const hintOpen = !!state.drillHintOpen[q.id];
+        const solOpen = !!state.drillSolOpen[q.id];
+        const selectedOpt = state.drillChoices[q.id] || "";
+
+        const artifactHtml = q.artifact
+          ? `
+            <div class="terminal-block">
+              <div class="terminal-head">
+                <span>Artifact / Input</span>
+                <button type="button" class="copy-btn" data-copy="${escapeHtml(q.artifact)}">${escapeHtml(s.copyBtn)}</button>
+              </div>
+              <pre><code>${escapeHtml(q.artifact)}</code></pre>
+            </div>
+          `
+          : "";
+
+        let interactionHtml = "";
+        if (q.kind === "mcq") {
+          interactionHtml = `
+            <div class="mcq-grid">
+              ${q.options
+                .map((opt) => {
+                  let cls = "mcq-option";
+                  if (selectedOpt === opt.key) cls += " is-selected";
+                  if (fb && selectedOpt === opt.key) cls += fb === "ok" ? " is-correct" : " is-wrong";
+                  if (solved && opt.key === q.correctOption) cls += " is-correct";
+                  return `
+                    <button type="button" class="${cls}" data-mcq-q="${escapeHtml(q.id)}" data-mcq-opt="${escapeHtml(opt.key)}">
+                      <span class="mcq-key">${escapeHtml(opt.key)}</span>
+                      <span>${formatInlineCode(escapeHtml(t(opt.text)))}</span>
+                    </button>
+                  `;
+                })
+                .join("")}
+            </div>
+          `;
+        } else {
+          const val = selectedOpt || (solved ? q.acceptedAnswers[0] : "");
+          interactionHtml = `
+            <div class="drill-input-row">
+              <input
+                type="text"
+                class="drill-input"
+                id="input-${escapeHtml(q.id)}"
+                data-drill-input="${escapeHtml(q.id)}"
+                placeholder="${escapeHtml(q.placeholder || "")}"
+                value="${escapeHtml(val)}"
+                autocomplete="off"
+              />
+              <button type="button" class="btn btn-primary" data-drill-verify="${escapeHtml(q.id)}">${escapeHtml(dr.btnCheck)}</button>
+            </div>
+          `;
+        }
+
+        const feedbackHtml =
+          fb === "ok"
+            ? `<div class="drill-feedback ok">${escapeHtml(dr.feedbackCorrect)}</div>`
+            : fb === "err"
+              ? `<div class="drill-feedback err">${escapeHtml(dr.feedbackWrong)}</div>`
+              : fb === "empty"
+                ? `<div class="drill-feedback err">${escapeHtml(dr.feedbackEmpty)}</div>`
+                : "";
+
+        const hintHtml = hintOpen
+          ? `<div class="drill-drawer"><div><strong>Hint:</strong> ${formatInlineCode(escapeHtml(t(q.hint)))}</div></div>`
+          : "";
+
+        const solHtml = solOpen
+          ? `
+            <div class="drill-drawer">
+              <div><strong>${escapeHtml(q.kind === "mcq" ? `${q.correctOption}` : q.acceptedAnswers[0])}</strong> — ${formatInlineCode(escapeHtml(t(q.explanation)))}</div>
+              <div class="terminal-block">
+                <div class="terminal-head">
+                  <span>${escapeHtml(dr.solverLabel)}</span>
+                  <button type="button" class="copy-btn" data-copy="${escapeHtml(q.solverCmd)}">${escapeHtml(s.copyCmdBtn)}</button>
+                </div>
+                <pre><code>${escapeHtml(q.solverCmd)}</code></pre>
+              </div>
+            </div>
+          `
+          : "";
+
+        const tierLabel = q.tier === "tier1" ? "Tier 1" : q.tier === "tier2" ? "Tier 2" : "Prereq";
+        const kindLabel = q.kind === "mcq" ? dr.kindMcq : dr.kindInput;
+
+        return `
+          <article class="drill-card ${solved ? "is-solved" : ""}" id="drill-${escapeHtml(q.id)}">
+            <div class="drill-head">
+              <div class="drill-badges">
+                <span class="code-pill">Q${String(idx + 1).padStart(2, "0")}</span>
+                <span class="kw-chip">${escapeHtml(t(q.kpRef))}</span>
+                <span class="kw-chip">${escapeHtml(tierLabel)}</span>
+                <span class="kw-chip">${escapeHtml(kindLabel)}</span>
+              </div>
+              ${solved ? `<span class="drill-solved-pill">${escapeHtml(dr.badgeSolved)}</span>` : ""}
+            </div>
+
+            <h3 class="drill-title">${formatInlineCode(escapeHtml(t(q.title)))}</h3>
+            <p class="drill-prompt">${formatInlineCode(escapeHtml(t(q.prompt)))}</p>
+            ${artifactHtml}
+            ${interactionHtml}
+            ${feedbackHtml}
+
+            <div class="drill-actions">
+              ${
+                q.kind === "mcq"
+                  ? `<button type="button" class="btn btn-primary" data-drill-verify="${escapeHtml(q.id)}">${escapeHtml(dr.btnCheck)}</button>`
+                  : ""
+              }
+              <button type="button" class="btn btn-ghost" data-drill-hint="${escapeHtml(q.id)}">
+                ${escapeHtml(hintOpen ? dr.btnHideHint : dr.btnShowHint)}
+              </button>
+              <button type="button" class="btn btn-outline-teal" data-drill-sol="${escapeHtml(q.id)}">
+                ${escapeHtml(solOpen ? dr.btnHideSol : dr.btnShowSol)}
+              </button>
+            </div>
+
+            ${hintHtml}
+            ${solHtml}
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  function verifyDrill(qid) {
+    const P = window.ICOA_PRACTICE;
+    if (!P) return;
+    const q = P.questions.find((item) => item.id === qid);
+    if (!q) return;
+
+    let isCorrect = false;
+    if (q.kind === "mcq") {
+      const pick = state.drillChoices[qid];
+      if (!pick) {
+        state.drillFeedback[qid] = "empty";
+        renderDrills();
+        return;
+      }
+      isCorrect = pick === q.correctOption;
+    } else {
+      const inputEl = document.getElementById(`input-${qid}`);
+      const raw = (inputEl ? inputEl.value : state.drillChoices[qid] || "").trim();
+      state.drillChoices[qid] = raw;
+      if (!raw) {
+        state.drillFeedback[qid] = "empty";
+        renderDrills();
+        return;
+      }
+      const norm = raw.replace(/\s+/g, "").toLowerCase();
+      isCorrect = q.acceptedAnswers.some((ans) => ans.replace(/\s+/g, "").toLowerCase() === norm);
+    }
+
+    if (isCorrect) {
+      state.drillFeedback[qid] = "ok";
+      state.checked[qid] = true;
+      saveChecked();
+      updateStats();
+      showToast(ui().drills.feedbackCorrect);
+    } else {
+      state.drillFeedback[qid] = "err";
+    }
+    renderDrills();
+  }
+
+  /* ---------- Render View 4: 5 Free Official Demos + ICOA CLI Practice Guide ---------- */
+  function renderCliDemos() {
+    const P = window.ICOA_PRACTICE;
+    const container = document.getElementById("cli-demos-container");
+    if (!container || !P || !P.demos) return;
+    const s = ui();
+
+    container.innerHTML = P.demos
+      .map((demo) => {
+        const kps = (demo.knowledgePoints[state.lang] || demo.knowledgePoints.en || [])
+          .map((item) => `<li>${formatInlineCode(escapeHtml(item))}</li>`)
+          .join("");
+        const steps = (demo.walkthrough[state.lang] || demo.walkthrough.en || [])
+          .map((item) => `<li>${formatInlineCode(escapeHtml(item))}</li>`)
+          .join("");
+        const ctrls = (demo.controls || [])
+          .map(
+            (c) => `
+            <div class="demo-ctrl-chip">
+              <code>${escapeHtml(c.key)}</code>
+              <span>${escapeHtml(t(c.desc))}</span>
+            </div>
+          `
+          )
+          .join("");
+        const tags = (demo.domainTags || []).map((tg) => `<span class="kw-chip">${escapeHtml(tg)}</span>`).join("");
+
+        return `
+          <article class="demo-deep-card" id="${escapeHtml(demo.id)}">
+            <div class="demo-deep-head">
+              <div>
+                <div class="drill-badges">
+                  <span class="wsl-step-tag">${escapeHtml(demo.badge)}</span>
+                  ${tags}
+                </div>
+                <h3>${escapeHtml(t(demo.title))}</h3>
+                <p class="demo-deep-summary">${formatInlineCode(escapeHtml(t(demo.whatItIs)))}</p>
+              </div>
+              <span class="wsl-duration">${escapeHtml(s.estPrefix)}${escapeHtml(t(demo.duration))}</span>
+            </div>
+
+            <div class="cmd-inline">
+              <code>$ ${escapeHtml(demo.command)}    # ${escapeHtml(s.cliDemoFollowUp)}: ${escapeHtml(demo.followUpCommand)}</code>
+              <button type="button" class="copy-btn" data-copy="${escapeHtml(demo.command)}">${escapeHtml(s.copyCmdBtn)}</button>
+            </div>
+
+            <div class="demo-cols">
+              <div class="demo-subbox">
+                <h4>${escapeHtml(s.cliDemoKpHeading)}</h4>
+                <ul>${kps}</ul>
+              </div>
+              <div class="demo-subbox">
+                <h4>${escapeHtml(s.cliDemoStepsHeading)}</h4>
+                <ol>${steps}</ol>
+              </div>
+            </div>
+
+            <div>
+              <div style="font-family:var(--font-mono);font-size:0.76rem;color:var(--text-dim);margin-bottom:7px;">${escapeHtml(s.cliDemoKeysHeading)}</div>
+              <div class="demo-controls-grid">${ctrls}</div>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
   }
 
   /* ---------- Render View 2: ICOA CLI Practice Guide ---------- */
@@ -823,6 +1131,7 @@
     const t1Ids = DATA.domains.flatMap((d) => d.tier1.map((x) => x.id));
     const t2Ids = DATA.domains.flatMap((d) => d.tier2.map((x) => x.id));
     const readyIds = DATA.readinessChecks.map((r) => r.id);
+    const drillIds = window.ICOA_PRACTICE ? window.ICOA_PRACTICE.questions.map((q) => q.id) : [];
 
     const countDone = (ids) => ids.filter((id) => state.checked[id]).length;
 
@@ -830,6 +1139,7 @@
     const t1Done = countDone(t1Ids);
     const t2Done = countDone(t2Ids);
     const readyDone = countDone(readyIds);
+    const drillsDone = countDone(drillIds);
 
     const setMeter = (textId, barId, done, total) => {
       const pct = total ? Math.round((done / total) * 100) : 0;
@@ -844,6 +1154,10 @@
     setMeter("stat-pre-text", "stat-pre-bar", preDone, preIds.length);
     setMeter("stat-t2-text", "stat-t2-bar", t2Done, t2Ids.length);
     setMeter("stat-ready-text", "stat-ready-bar", readyDone, readyIds.length);
+    setMeter("stat-drills-text", "stat-drills-bar", drillsDone, drillIds.length);
+
+    const drillsBig = document.getElementById("drills-score-big");
+    if (drillsBig) drillsBig.textContent = `${drillsDone} / ${drillIds.length}`;
 
     const navT1 = document.getElementById("nav-t1-pct");
     if (navT1) navT1.textContent = `${t1Pct}%`;
@@ -1057,7 +1371,94 @@
       if (internalLink) {
         e.preventDefault();
         handleInternalAnchor(internalLink.getAttribute("data-internal-anchor"));
+        return;
       }
+
+      // Open Practice Drills filtered to a specific module
+      const openDrillMod = e.target.closest("[data-open-drills-mod]");
+      if (openDrillMod) {
+        const mod = openDrillMod.getAttribute("data-open-drills-mod") || "all";
+        state.drillModule = mod;
+        document
+          .querySelectorAll("#drill-module-pills .pill")
+          .forEach((p) => p.classList.toggle("is-active", p.dataset.dmod === mod));
+        renderDrills();
+        switchView("drills", "#drills-section");
+        return;
+      }
+
+      // Drill MCQ option selection
+      const mcqBtn = e.target.closest("[data-mcq-q]");
+      if (mcqBtn) {
+        const qid = mcqBtn.getAttribute("data-mcq-q");
+        const opt = mcqBtn.getAttribute("data-mcq-opt");
+        state.drillChoices[qid] = opt;
+        delete state.drillFeedback[qid];
+        renderDrills();
+        return;
+      }
+
+      // Drill verify button
+      const verifyBtn = e.target.closest("[data-drill-verify]");
+      if (verifyBtn) {
+        verifyDrill(verifyBtn.getAttribute("data-drill-verify"));
+        return;
+      }
+
+      // Drill hint toggle
+      const hintBtn = e.target.closest("[data-drill-hint]");
+      if (hintBtn) {
+        const qid = hintBtn.getAttribute("data-drill-hint");
+        state.drillHintOpen[qid] = !state.drillHintOpen[qid];
+        renderDrills();
+        return;
+      }
+
+      // Drill solution toggle
+      const solBtn = e.target.closest("[data-drill-sol]");
+      if (solBtn) {
+        const qid = solBtn.getAttribute("data-drill-sol");
+        state.drillSolOpen[qid] = !state.drillSolOpen[qid];
+        renderDrills();
+      }
+    });
+
+    // Preserve text input values and allow Enter key to submit drill input
+    document.addEventListener("input", (e) => {
+      const inp = e.target.closest("[data-drill-input]");
+      if (inp) {
+        state.drillChoices[inp.getAttribute("data-drill-input")] = inp.value;
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        const inp = e.target.closest("[data-drill-input]");
+        if (inp) {
+          e.preventDefault();
+          verifyDrill(inp.getAttribute("data-drill-input"));
+        }
+      }
+    });
+
+    // Drill filter pills
+    document.querySelectorAll("#drill-module-pills .pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        state.drillModule = pill.dataset.dmod || "all";
+        document
+          .querySelectorAll("#drill-module-pills .pill")
+          .forEach((p) => p.classList.toggle("is-active", p === pill));
+        renderDrills();
+      });
+    });
+
+    document.querySelectorAll("#drill-status-pills .pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        state.drillStatus = pill.dataset.dstat || "all";
+        document
+          .querySelectorAll("#drill-status-pills .pill")
+          .forEach((p) => p.classList.toggle("is-active", p === pill));
+        renderDrills();
+      });
     });
 
     // Delegated checkbox toggling
@@ -1164,6 +1565,8 @@
     applyStaticI18n();
     renderPrerequisites();
     renderDomains();
+    renderDrills();
+    renderCliDemos();
     renderCliGuide();
     renderPlatforms();
     renderReadinessAndStrategy();
