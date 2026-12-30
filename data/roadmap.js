@@ -474,7 +474,7 @@ window.ICOA_DATA = {
           },
           tags: ["grep / rg", "awk", "sed", "cut", "sort", "uniq", "jq", "xxd", "base64", "find", "file", "strings"],
           links: [
-            { label: { en: "picoCTF General Skills", zh: "picoCTF 基礎指令題" }, url: "https://cylabacademy.org/", kind: "practice" },
+            { label: { en: "CyLab Academy · General Skills", zh: "CyLab Academy（原 picoCTF）· General Skills" }, url: "https://cylabacademy.org/", kind: "practice" },
             { label: { en: "pwn.college Linux Basics", zh: "pwn.college Linux 基礎" }, url: "https://pwn.college/", kind: "practice" }
           ]
         }
@@ -575,7 +575,7 @@ window.ICOA_DATA = {
         zh: "檢視密文與加密腳本後，能在 3 分鐘內辨識對應密碼體系與常見弱點破口。"
       },
       tier1Path: [
-        { label: { en: "picoCTF (picoGym) Warm-up", zh: "picoCTF（picoGym）熱身" }, url: "https://cylabacademy.org/" },
+        { label: { en: "CyLab Academy · Cryptography (picoGym)", zh: "CyLab Academy · Cryptography（原 picoGym）" }, url: "https://cylabacademy.org/" },
         { label: { en: "CryptoHack Intro", zh: "CryptoHack 入門" }, url: "https://cryptohack.org/courses/intro/" },
         { label: { en: "General", zh: "General 基礎" }, url: "https://cryptohack.org/challenges/general/" },
         { label: { en: "Modular Arithmetic", zh: "模算術" }, url: "https://cryptohack.org/courses/modular/" },
@@ -609,7 +609,7 @@ window.ICOA_DATA = {
           links: [
             { label: { en: "CryptoHack Intro", zh: "CryptoHack 入門" }, url: "https://cryptohack.org/courses/intro/" },
             { label: { en: "CryptoHack General", zh: "CryptoHack General" }, url: "https://cryptohack.org/challenges/general/" },
-            { label: { en: "picoGym Crypto", zh: "picoGym 密碼題" }, url: "https://cylabacademy.org/" }
+            { label: { en: "CyLab · Cryptography", zh: "CyLab · Cryptography" }, url: "https://cylabacademy.org/" }
           ]
         },
         {
@@ -625,7 +625,7 @@ window.ICOA_DATA = {
           keywords: ["Single-byte XOR", "Repeating-key XOR", "Crib-dragging", "pwn.xor"],
           links: [
             { label: { en: "CryptoHack General (XOR)", zh: "CryptoHack XOR 關卡" }, url: "https://cryptohack.org/challenges/general/" },
-            { label: { en: "picoGym Crypto", zh: "picoGym 密碼題" }, url: "https://cylabacademy.org/" }
+            { label: { en: "CyLab · Cryptography", zh: "CyLab · Cryptography" }, url: "https://cylabacademy.org/" }
           ]
         },
         {
@@ -739,7 +739,7 @@ window.ICOA_DATA = {
         zh: "取得任何未知檔案、網路封包、日誌或磁碟／記憶體映像時，能依固定 CLI 排查清單逐層剖析。"
       },
       tier1Path: [
-        { label: { en: "picoCTF Forensics", zh: "picoCTF 數碼取證" }, url: "https://cylabacademy.org/" },
+        { label: { en: "CyLab Academy · Forensics", zh: "CyLab Academy · Forensics（原 picoCTF）" }, url: "https://cylabacademy.org/" },
         { label: { en: "Root-Me Forensics", zh: "Root-Me 數碼取證" }, url: "https://www.root-me.org/en/Challenges/Forensic/" },
         { label: { en: "tshark Manual", zh: "tshark 官方手冊" }, url: "https://www.wireshark.org/docs/man-pages/tshark.html" }
       ],
@@ -767,7 +767,7 @@ window.ICOA_DATA = {
           },
           keywords: ["Magic Bytes", "file", "xxd", "exiftool", "Header Repair"],
           links: [
-            { label: { en: "picoCTF Forensics", zh: "picoCTF 取證題" }, url: "https://cylabacademy.org/" },
+            { label: { en: "CyLab · Forensics", zh: "CyLab · Forensics" }, url: "https://cylabacademy.org/" },
             { label: { en: "Root-Me Forensics", zh: "Root-Me 取證題" }, url: "https://www.root-me.org/en/Challenges/Forensic/" }
           ]
         },
@@ -783,7 +783,7 @@ window.ICOA_DATA = {
           },
           keywords: ["binwalk", "foremost", "ZIP Pseudo-Encryption", "john / rockyou"],
           links: [
-            { label: { en: "picoCTF Forensics", zh: "picoCTF 取證題" }, url: "https://cylabacademy.org/" },
+            { label: { en: "CyLab · Forensics", zh: "CyLab · Forensics" }, url: "https://cylabacademy.org/" },
             { label: { en: "Root-Me Forensics", zh: "Root-Me 取證題" }, url: "https://www.root-me.org/en/Challenges/Forensic/" }
           ]
         },
@@ -799,7 +799,7 @@ window.ICOA_DATA = {
           },
           keywords: ["LSB", "Pillow", "zsteg", "steghide", "Spectrogram"],
           links: [
-            { label: { en: "picoCTF Forensics", zh: "picoCTF 取證題" }, url: "https://cylabacademy.org/" },
+            { label: { en: "CyLab · Forensics", zh: "CyLab · Forensics" }, url: "https://cylabacademy.org/" },
             { label: { en: "Root-Me Forensics", zh: "Root-Me 取證題" }, url: "https://www.root-me.org/en/Challenges/Forensic/" }
           ]
         },
@@ -816,7 +816,7 @@ window.ICOA_DATA = {
           keywords: ["tshark", "TCP Follow", "--export-objects", "DNS Exfiltration", "ICMP"],
           links: [
             { label: { en: "tshark Manual", zh: "tshark 官方手冊" }, url: "https://www.wireshark.org/docs/man-pages/tshark.html" },
-            { label: { en: "picoCTF Forensics", zh: "picoCTF 取證題" }, url: "https://cylabacademy.org/" },
+            { label: { en: "CyLab · Forensics", zh: "CyLab · Forensics" }, url: "https://cylabacademy.org/" },
             { label: { en: "Root-Me Forensics", zh: "Root-Me 取證題" }, url: "https://www.root-me.org/en/Challenges/Forensic/" }
           ]
         },
@@ -832,7 +832,7 @@ window.ICOA_DATA = {
           },
           keywords: ["Web / Auth Logs", "awk / uniq -c", ".git Recovery", "git log -p"],
           links: [
-            { label: { en: "picoCTF Forensics", zh: "picoCTF 取證題" }, url: "https://cylabacademy.org/" },
+            { label: { en: "CyLab · Forensics", zh: "CyLab · Forensics" }, url: "https://cylabacademy.org/" },
             { label: { en: "Root-Me Forensics", zh: "Root-Me 取證題" }, url: "https://www.root-me.org/en/Challenges/Forensic/" }
           ]
         }
@@ -901,7 +901,7 @@ window.ICOA_DATA = {
         zh: "ICOA 2027 已移除 Pwn（記憶體破壞利用），此領域僅專注於「靜態理解程式邏輯」，以防範離線分析題夾雜可疑執行檔或混淆腳本。"
       },
       tier1Path: [
-        { label: { en: "picoCTF Reverse Engineering", zh: "picoCTF 逆向工程" }, url: "https://cylabacademy.org/" },
+        { label: { en: "CyLab Academy · Reverse Engineering", zh: "CyLab Academy · Reverse Engineering（原 picoCTF）" }, url: "https://cylabacademy.org/" },
         { label: { en: "pwn.college Program Security", zh: "pwn.college 逆向基礎章節" }, url: "https://pwn.college/program-security/" }
       ],
       tier2Path: [
@@ -928,7 +928,7 @@ window.ICOA_DATA = {
           },
           keywords: ["ELF", ".pyc / dis", "Deobfuscation", "file / readelf"],
           links: [
-            { label: { en: "picoCTF Reverse", zh: "picoCTF 逆向題" }, url: "https://cylabacademy.org/" },
+            { label: { en: "CyLab · Reverse Engineering", zh: "CyLab · Reverse Engineering" }, url: "https://cylabacademy.org/" },
             { label: { en: "pwn.college", zh: "pwn.college 逆向" }, url: "https://pwn.college/program-security/" }
           ]
         },
@@ -960,7 +960,7 @@ window.ICOA_DATA = {
           },
           keywords: ["x86-64 Assembly", "Control Flow", "XOR / Bitwise Reversing", "Python Solver"],
           links: [
-            { label: { en: "picoCTF Reverse", zh: "picoCTF 逆向題" }, url: "https://cylabacademy.org/" },
+            { label: { en: "CyLab · Reverse Engineering", zh: "CyLab · Reverse Engineering" }, url: "https://cylabacademy.org/" },
             { label: { en: "pwn.college Program Security", zh: "pwn.college 逆向章節" }, url: "https://pwn.college/program-security/" }
           ]
         }
