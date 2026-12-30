@@ -474,8 +474,8 @@ window.ICOA_DATA = {
           },
           tags: ["grep / rg", "awk", "sed", "cut", "sort", "uniq", "jq", "xxd", "base64", "find", "file", "strings"],
           links: [
-            { label: { en: "CyLab Academy · General Skills", zh: "CyLab Academy（原 picoCTF）· General Skills" }, url: "https://cylabacademy.org/", kind: "practice" },
-            { label: { en: "pwn.college Linux Basics", zh: "pwn.college Linux 基礎" }, url: "https://pwn.college/", kind: "practice" }
+            { label: { en: "CyLab Library · General Skills", zh: "CyLab 題庫 · General Skills" }, url: "https://learn.cylabacademy.org/library", kind: "practice" },
+            { label: { en: "pwn.college Linux Luminarium", zh: "pwn.college Linux 實戰道場" }, url: "https://pwn.college/linux-luminarium/", kind: "practice" }
           ]
         }
       ],
@@ -575,7 +575,7 @@ window.ICOA_DATA = {
         zh: "檢視密文與加密腳本後，能在 3 分鐘內辨識對應密碼體系與常見弱點破口。"
       },
       tier1Path: [
-        { label: { en: "CyLab Academy · Cryptography (picoGym)", zh: "CyLab Academy · Cryptography（原 picoGym）" }, url: "https://cylabacademy.org/" },
+        { label: { en: "CyLab Library · Cryptography", zh: "CyLab 題庫 · Cryptography（熱身）" }, url: "https://learn.cylabacademy.org/library" },
         { label: { en: "CryptoHack Intro", zh: "CryptoHack 入門" }, url: "https://cryptohack.org/courses/intro/" },
         { label: { en: "General", zh: "General 基礎" }, url: "https://cryptohack.org/challenges/general/" },
         { label: { en: "Modular Arithmetic", zh: "模算術" }, url: "https://cryptohack.org/courses/modular/" },
@@ -585,7 +585,7 @@ window.ICOA_DATA = {
       tier2Path: [
         { label: { en: "Diffie-Hellman", zh: "Diffie-Hellman" }, url: "https://cryptohack.org/challenges/diffie-hellman/" },
         { label: { en: "Elliptic Curves", zh: "橢圓曲線 ECC" }, url: "https://cryptohack.org/challenges/ecc/" },
-        { label: { en: "Lattices & Courses", zh: "格密碼與課程總覽" }, url: "https://cryptohack.org/courses/" },
+        { label: { en: "Lattices & Challenges", zh: "格密碼與全部關卡" }, url: "https://cryptohack.org/challenges/" },
         { label: { en: "CTF Archive", zh: "CTF Archive 題庫" }, url: "https://cryptohack.org/challenges/ctf-archive/" }
       ],
       cheatsheet: [
@@ -609,7 +609,7 @@ window.ICOA_DATA = {
           links: [
             { label: { en: "CryptoHack Intro", zh: "CryptoHack 入門" }, url: "https://cryptohack.org/courses/intro/" },
             { label: { en: "CryptoHack General", zh: "CryptoHack General" }, url: "https://cryptohack.org/challenges/general/" },
-            { label: { en: "CyLab · Cryptography", zh: "CyLab · Cryptography" }, url: "https://cylabacademy.org/" }
+            { label: { en: "CyLab · Cryptography", zh: "CyLab · Cryptography" }, url: "https://learn.cylabacademy.org/library" }
           ]
         },
         {
@@ -625,7 +625,7 @@ window.ICOA_DATA = {
           keywords: ["Single-byte XOR", "Repeating-key XOR", "Crib-dragging", "pwn.xor"],
           links: [
             { label: { en: "CryptoHack General (XOR)", zh: "CryptoHack XOR 關卡" }, url: "https://cryptohack.org/challenges/general/" },
-            { label: { en: "CyLab · Cryptography", zh: "CyLab · Cryptography" }, url: "https://cylabacademy.org/" }
+            { label: { en: "CyLab · Cryptography", zh: "CyLab · Cryptography" }, url: "https://learn.cylabacademy.org/library" }
           ]
         },
         {
@@ -721,7 +721,7 @@ window.ICOA_DATA = {
           },
           keywords: ["LLL", "Coppersmith small_roots", "SageMath", "HNP"],
           links: [
-            { label: { en: "CryptoHack Courses", zh: "CryptoHack 進階課程" }, url: "https://cryptohack.org/courses/" },
+            { label: { en: "CryptoHack Challenges", zh: "CryptoHack 關卡頁" }, url: "https://cryptohack.org/challenges/" },
             { label: { en: "CryptoHack CTF Archive", zh: "CryptoHack CTF Archive" }, url: "https://cryptohack.org/challenges/ctf-archive/" }
           ]
         }
@@ -739,7 +739,7 @@ window.ICOA_DATA = {
         zh: "取得任何未知檔案、網路封包、日誌或磁碟／記憶體映像時，能依固定 CLI 排查清單逐層剖析。"
       },
       tier1Path: [
-        { label: { en: "CyLab Academy · Forensics", zh: "CyLab Academy · Forensics（原 picoCTF）" }, url: "https://cylabacademy.org/" },
+        { label: { en: "CyLab Library · Forensics", zh: "CyLab 題庫 · Forensics" }, url: "https://learn.cylabacademy.org/library" },
         { label: { en: "Root-Me Forensics", zh: "Root-Me 數碼取證" }, url: "https://www.root-me.org/en/Challenges/Forensic/" },
         { label: { en: "tshark Manual", zh: "tshark 官方手冊" }, url: "https://www.wireshark.org/docs/man-pages/tshark.html" }
       ],
@@ -767,7 +767,7 @@ window.ICOA_DATA = {
           },
           keywords: ["Magic Bytes", "file", "xxd", "exiftool", "Header Repair"],
           links: [
-            { label: { en: "CyLab · Forensics", zh: "CyLab · Forensics" }, url: "https://cylabacademy.org/" },
+            { label: { en: "CyLab · Forensics", zh: "CyLab · Forensics" }, url: "https://learn.cylabacademy.org/library" },
             { label: { en: "Root-Me Forensics", zh: "Root-Me 取證題" }, url: "https://www.root-me.org/en/Challenges/Forensic/" }
           ]
         },
@@ -783,7 +783,7 @@ window.ICOA_DATA = {
           },
           keywords: ["binwalk", "foremost", "ZIP Pseudo-Encryption", "john / rockyou"],
           links: [
-            { label: { en: "CyLab · Forensics", zh: "CyLab · Forensics" }, url: "https://cylabacademy.org/" },
+            { label: { en: "CyLab · Forensics", zh: "CyLab · Forensics" }, url: "https://learn.cylabacademy.org/library" },
             { label: { en: "Root-Me Forensics", zh: "Root-Me 取證題" }, url: "https://www.root-me.org/en/Challenges/Forensic/" }
           ]
         },
@@ -799,7 +799,7 @@ window.ICOA_DATA = {
           },
           keywords: ["LSB", "Pillow", "zsteg", "steghide", "Spectrogram"],
           links: [
-            { label: { en: "CyLab · Forensics", zh: "CyLab · Forensics" }, url: "https://cylabacademy.org/" },
+            { label: { en: "CyLab · Forensics", zh: "CyLab · Forensics" }, url: "https://learn.cylabacademy.org/library" },
             { label: { en: "Root-Me Forensics", zh: "Root-Me 取證題" }, url: "https://www.root-me.org/en/Challenges/Forensic/" }
           ]
         },
@@ -816,7 +816,7 @@ window.ICOA_DATA = {
           keywords: ["tshark", "TCP Follow", "--export-objects", "DNS Exfiltration", "ICMP"],
           links: [
             { label: { en: "tshark Manual", zh: "tshark 官方手冊" }, url: "https://www.wireshark.org/docs/man-pages/tshark.html" },
-            { label: { en: "CyLab · Forensics", zh: "CyLab · Forensics" }, url: "https://cylabacademy.org/" },
+            { label: { en: "CyLab · Forensics", zh: "CyLab · Forensics" }, url: "https://learn.cylabacademy.org/library" },
             { label: { en: "Root-Me Forensics", zh: "Root-Me 取證題" }, url: "https://www.root-me.org/en/Challenges/Forensic/" }
           ]
         },
@@ -832,7 +832,7 @@ window.ICOA_DATA = {
           },
           keywords: ["Web / Auth Logs", "awk / uniq -c", ".git Recovery", "git log -p"],
           links: [
-            { label: { en: "CyLab · Forensics", zh: "CyLab · Forensics" }, url: "https://cylabacademy.org/" },
+            { label: { en: "CyLab · Forensics", zh: "CyLab · Forensics" }, url: "https://learn.cylabacademy.org/library" },
             { label: { en: "Root-Me Forensics", zh: "Root-Me 取證題" }, url: "https://www.root-me.org/en/Challenges/Forensic/" }
           ]
         }
@@ -901,12 +901,12 @@ window.ICOA_DATA = {
         zh: "ICOA 2027 已移除 Pwn（記憶體破壞利用），此領域僅專注於「靜態理解程式邏輯」，以防範離線分析題夾雜可疑執行檔或混淆腳本。"
       },
       tier1Path: [
-        { label: { en: "CyLab Academy · Reverse Engineering", zh: "CyLab Academy · Reverse Engineering（原 picoCTF）" }, url: "https://cylabacademy.org/" },
-        { label: { en: "pwn.college Program Security", zh: "pwn.college 逆向基礎章節" }, url: "https://pwn.college/program-security/" }
+        { label: { en: "CyLab Library · Reverse Engineering", zh: "CyLab 題庫 · Reverse Engineering" }, url: "https://learn.cylabacademy.org/library" },
+        { label: { en: "pwn.college Reverse Engineering", zh: "pwn.college 逆向模組實驗" }, url: "https://pwn.college/program-security/reverse-engineering" }
       ],
       tier2Path: [
         { label: { en: "Root-Me Cracking", zh: "Root-Me Cracking" }, url: "https://www.root-me.org/en/Challenges/Cracking/" },
-        { label: { en: "crackmes.one", zh: "crackmes.one" }, url: "https://crackmes.one/" },
+        { label: { en: "crackmes.one Search", zh: "crackmes.one 題庫篩選" }, url: "https://crackmes.one/search" },
         { label: { en: "Z3 Solver API", zh: "Z3 Solver 文件" }, url: "https://z3prover.github.io/api/html/index.html" }
       ],
       cheatsheet: [
@@ -928,8 +928,8 @@ window.ICOA_DATA = {
           },
           keywords: ["ELF", ".pyc / dis", "Deobfuscation", "file / readelf"],
           links: [
-            { label: { en: "CyLab · Reverse Engineering", zh: "CyLab · Reverse Engineering" }, url: "https://cylabacademy.org/" },
-            { label: { en: "pwn.college", zh: "pwn.college 逆向" }, url: "https://pwn.college/program-security/" }
+            { label: { en: "CyLab · Reverse Engineering", zh: "CyLab · Reverse Engineering" }, url: "https://learn.cylabacademy.org/library" },
+            { label: { en: "pwn.college Reverse Lab", zh: "pwn.college 逆向實驗" }, url: "https://pwn.college/program-security/reverse-engineering" }
           ]
         },
         {
@@ -944,8 +944,8 @@ window.ICOA_DATA = {
           },
           keywords: ["strings", "readelf", "objdump -d -M intel", "radare2 (r2)", "xref"],
           links: [
-            { label: { en: "pwn.college Program Security", zh: "pwn.college 逆向章節" }, url: "https://pwn.college/program-security/" },
-            { label: { en: "picoCTF Reverse", zh: "picoCTF 逆向題" }, url: "https://cylabacademy.org/" }
+            { label: { en: "pwn.college Reverse Lab", zh: "pwn.college 逆向實驗" }, url: "https://pwn.college/program-security/reverse-engineering" },
+            { label: { en: "CyLab · Reverse Engineering", zh: "CyLab · Reverse Engineering" }, url: "https://learn.cylabacademy.org/library" }
           ]
         },
         {
@@ -960,8 +960,8 @@ window.ICOA_DATA = {
           },
           keywords: ["x86-64 Assembly", "Control Flow", "XOR / Bitwise Reversing", "Python Solver"],
           links: [
-            { label: { en: "CyLab · Reverse Engineering", zh: "CyLab · Reverse Engineering" }, url: "https://cylabacademy.org/" },
-            { label: { en: "pwn.college Program Security", zh: "pwn.college 逆向章節" }, url: "https://pwn.college/program-security/" }
+            { label: { en: "CyLab · Reverse Engineering", zh: "CyLab · Reverse Engineering" }, url: "https://learn.cylabacademy.org/library" },
+            { label: { en: "pwn.college Reverse Lab", zh: "pwn.college 逆向實驗" }, url: "https://pwn.college/program-security/reverse-engineering" }
           ]
         }
       ],
@@ -980,7 +980,7 @@ window.ICOA_DATA = {
           links: [
             { label: { en: "Z3 API Docs", zh: "Z3 API 文件" }, url: "https://z3prover.github.io/api/html/index.html" },
             { label: { en: "Root-Me Cracking", zh: "Root-Me Cracking" }, url: "https://www.root-me.org/en/Challenges/Cracking/" },
-            { label: { en: "crackmes.one", zh: "crackmes.one" }, url: "https://crackmes.one/" }
+            { label: { en: "crackmes.one", zh: "crackmes.one" }, url: "https://crackmes.one/search" }
           ]
         },
         {
@@ -996,7 +996,7 @@ window.ICOA_DATA = {
           keywords: ["gdb", "Breakpoints", "Registers", "Memory Inspect", "No ROP/Heap"],
           links: [
             { label: { en: "Root-Me Cracking", zh: "Root-Me Cracking" }, url: "https://www.root-me.org/en/Challenges/Cracking/" },
-            { label: { en: "crackmes.one", zh: "crackmes.one" }, url: "https://crackmes.one/" }
+            { label: { en: "crackmes.one", zh: "crackmes.one" }, url: "https://crackmes.one/search" }
           ]
         }
       ]
@@ -1164,9 +1164,9 @@ window.ICOA_DATA = {
         { label: { en: "Classic Control Envs", zh: "Classic Control 經典控制環境" }, url: "https://gymnasium.farama.org/environments/classic_control/" }
       ],
       tier2Path: [
+        { label: { en: "Gymnasium MuJoCo Envs", zh: "Gymnasium MuJoCo 環境" }, url: "https://gymnasium.farama.org/environments/mujoco/" },
         { label: { en: "MuJoCo Official", zh: "MuJoCo 官方網站" }, url: "https://mujoco.org/" },
-        { label: { en: "PyBullet Official", zh: "PyBullet 官方網站" }, url: "https://pybullet.org/" },
-        { label: { en: "Gymnasium Docs", zh: "Gymnasium 官方文件" }, url: "https://gymnasium.farama.org/" }
+        { label: { en: "PyBullet Official", zh: "PyBullet 官方網站" }, url: "https://pybullet.org/" }
       ],
       cheatsheet: [
         { label: { en: "Install ICOA MuJoCo Runtime", zh: "安裝 ICOA MuJoCo 模擬組件" }, cmd: "icoa mujoco setup && icoa mujoco status" },
@@ -1550,8 +1550,9 @@ window.ICOA_DATA = {
         zh: "優先完成 General Skills → Forensics 基礎題 → Reverse Engineering 與 Cryptography 入門題。"
       },
       links: [
-        { label: { en: "CyLab Security Academy (picoCTF)", zh: "CyLab Security Academy（picoCTF 新入口）" }, url: "https://cylabacademy.org/" },
-        { label: { en: "Learning Portal", zh: "學習與練習平台" }, url: "https://learn.cylabacademy.org/" }
+        { label: { en: "Challenge Library (Lab)", zh: "題庫實驗室（Library）" }, url: "https://learn.cylabacademy.org/library" },
+        { label: { en: "Playlists", zh: "主題練習清單（Playlists）" }, url: "https://learn.cylabacademy.org/playlists" },
+        { label: { en: "CyLab Academy Portal", zh: "官方入口網站" }, url: "https://cylabacademy.org/" }
       ]
     },
     {
@@ -1613,8 +1614,8 @@ window.ICOA_DATA = {
         zh: "專攻 Program Security 中的 Reverse Engineering 基礎關卡，熟練純 CLI 閱讀組合語言。"
       },
       links: [
-        { label: { en: "Program Security Dojo", zh: "Program Security 道場" }, url: "https://pwn.college/program-security/" },
-        { label: { en: "pwn.college Home", zh: "pwn.college 首頁" }, url: "https://pwn.college/" }
+        { label: { en: "Reverse Engineering Lab", zh: "逆向工程模組實驗" }, url: "https://pwn.college/program-security/reverse-engineering" },
+        { label: { en: "Linux Luminarium Lab", zh: "Linux 終端機道場" }, url: "https://pwn.college/linux-luminarium/" }
       ]
     },
     {
@@ -1632,7 +1633,7 @@ window.ICOA_DATA = {
         zh: "篩選 Unix/Linux、C/C++ 與難度 1–2 的題目，搭配 objdump、radare2 與 Z3 撰寫還原腳本。"
       },
       links: [
-        { label: { en: "Browse crackmes.one", zh: "瀏覽 crackmes.one" }, url: "https://crackmes.one/" }
+        { label: { en: "Browse crackmes.one", zh: "瀏覽 crackmes.one 題庫" }, url: "https://crackmes.one/search" }
       ]
     },
     {
@@ -1743,7 +1744,7 @@ window.ICOA_DATA = {
       },
       links: [
         { label: { en: "Gymnasium Classic Control", zh: "Gymnasium 經典控制環境" }, url: "https://gymnasium.farama.org/environments/classic_control/" },
-        { label: { en: "Gymnasium Docs", zh: "Gymnasium 文件" }, url: "https://gymnasium.farama.org/" },
+        { label: { en: "Gymnasium MuJoCo Envs", zh: "Gymnasium MuJoCo 環境" }, url: "https://gymnasium.farama.org/environments/mujoco/" },
         { label: { en: "MuJoCo", zh: "MuJoCo 官網" }, url: "https://mujoco.org/" },
         { label: { en: "PyBullet", zh: "PyBullet 官網" }, url: "https://pybullet.org/" }
       ]
@@ -1822,7 +1823,7 @@ window.ICOA_DATA = {
         zh: "面對簡易 ELF 執行檔或 .pyc 位元組碼，能以 CLI 工具（strings／readelf／objdump／r2／dis）定位核心判斷邏輯，不會因無圖形介面而無從下手。"
       },
       verifyCmd: "objdump -d -M intel ./chall | sed -n '/<main>:/,/^$/p'",
-      actionLink: { label: { en: "Go to pwn.college Reverse", zh: "前往 pwn.college 逆向" }, url: "https://pwn.college/program-security/" }
+      actionLink: { label: { en: "Go to pwn.college Reverse Lab", zh: "前往 pwn.college 逆向實驗" }, url: "https://pwn.college/program-security/reverse-engineering" }
     },
     {
       id: "ready-5",
